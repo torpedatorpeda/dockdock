@@ -4,8 +4,8 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
     RegisterHotKey, UnregisterHotKey, MOD_ALT, MOD_CONTROL, MOD_SHIFT,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, FindWindowW, GetClassNameW, GetMessageW, ShowWindow, MSG, SW_HIDE, SW_SHOW,
-    WM_HOTKEY,
+    EnumWindows, FindWindowW, GetClassNameW, GetMessageW, IsWindowVisible, ShowWindow, MSG,
+    SW_HIDE, SW_SHOW, WM_HOTKEY,
 };
 use windows_core::{w, BOOL};
 
@@ -51,6 +51,31 @@ pub fn restore_windows_taskbar() {
 
 pub fn is_taskbar_hidden() -> bool {
     TASKBAR_HIDDEN.load(Ordering::SeqCst)
+}
+
+unsafe extern "system" fn hide_secondary_if_visible_proc(hwnd: HWND, _lparam: LPARAM) -> BOOL {
+    let mut buf = [0u16; 128];
+    let len = GetClassNameW(hwnd, &mut buf);
+    if len > 0 {
+        let cls = String::from_utf16_lossy(&buf[..len as usize]);
+        if cls == "Shell_SecondaryTrayWnd" && IsWindowVisible(hwnd).as_bool() {
+            let _ = ShowWindow(hwnd, SW_HIDE);
+        }
+    }
+    BOOL(1)
+}
+
+/// Re-hides `Shell_TrayWnd` / `Shell_SecondaryTrayWnd` only if Windows showed them again
+/// (e.g. after monitor DPMS wake or Explorer restart), avoiding unnecessary flicker.
+pub fn ensure_hidden_if_visible() {
+    unsafe {
+        if let Ok(hwnd) = FindWindowW(w!("Shell_TrayWnd"), None) {
+            if !hwnd.is_invalid() && IsWindowVisible(hwnd).as_bool() {
+                let _ = ShowWindow(hwnd, SW_HIDE);
+            }
+        }
+        let _ = EnumWindows(Some(hide_secondary_if_visible_proc), LPARAM(0));
+    }
 }
 
 /// Registers global emergency hotkey `Ctrl + Alt + Shift + Q` on a dedicated Win32 message thread.

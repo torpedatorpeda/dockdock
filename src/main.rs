@@ -25,14 +25,16 @@ use winreg::enums::{HKEY_CURRENT_USER, KEY_SET_VALUE};
 use winreg::RegKey;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::TrayIconBuilder;
-use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize, State};
+use tauri::{AppHandle, Emitter, Manager, State};
 use usage::UsageSnapshot;
 use windows::Win32::Foundation::{HWND, POINT, RECT};
 use windows::Win32::Graphics::Gdi::{
-    GetMonitorInfoW, MonitorFromPoint, MonitorFromWindow, MONITORINFO, MONITOR_DEFAULTTOPRIMARY,
+    GetMonitorInfoW, MonitorFromPoint, HMONITOR, MONITORINFO, MONITOR_DEFAULTTOPRIMARY,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_RBUTTON};
-use windows::Win32::UI::WindowsAndMessaging::{GetCursorPos, GetWindowRect};
+use windows::Win32::UI::WindowsAndMessaging::{
+    GetCursorPos, GetWindowRect, SetWindowPos, HWND_TOPMOST, SWP_NOACTIVATE,
+};
 use windows_list::RunningWindow;
 
 fn lock_unpoison<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -669,44 +671,63 @@ fn restore_taskbar_cmd() {
     taskbar::restore_windows_taskbar();
 }
 
-fn position_dock_window(app: &AppHandle) {
-    let Some(win) = app.get_webview_window("main") else {
-        return;
-    };
+fn compute_overlay_rect(bounds: RECT) -> Option<(i32, i32, i32, i32)> {
+    let area_w = bounds.right.saturating_sub(bounds.left);
+    let area_h = bounds.bottom.saturating_sub(bounds.top);
+    if area_w < 320 || area_h < 240 {
+        return None;
+    }
+    // Keep full monitor width and 1px shy of full height so DWM does not treat the
+    // transparent overlay as an exclusive fullscreen window, while staying flush to bottom.
+    let h = area_h - 1;
+    let x = bounds.left;
+    let y = bounds.bottom - h;
+    Some((x, y, area_w, h))
+}
 
-    let mut bounds = RECT::default();
-    let got_rect = unsafe {
-        let hmon = match win.hwnd() {
-            Ok(hwnd) => MonitorFromWindow(HWND(hwnd.0 as *mut _), MONITOR_DEFAULTTOPRIMARY),
-            Err(_) => MonitorFromPoint(POINT { x: 0, y: 0 }, MONITOR_DEFAULTTOPRIMARY),
-        };
+fn primary_monitor_info() -> Option<(HMONITOR, MONITORINFO)> {
+    unsafe {
+        let hmon = MonitorFromPoint(POINT { x: 0, y: 0 }, MONITOR_DEFAULTTOPRIMARY);
+        if hmon.is_invalid() {
+            return None;
+        }
         let mut mi = MONITORINFO {
             cbSize: std::mem::size_of::<MONITORINFO>() as u32,
             ..Default::default()
         };
-        if GetMonitorInfoW(hmon, &mut mi).as_bool() {
-            bounds = if taskbar::is_taskbar_hidden() {
-                mi.rcMonitor
-            } else {
-                mi.rcWork
-            };
-            true
-        } else {
-            false
-        }
-    };
+        GetMonitorInfoW(hmon, &mut mi).as_bool().then_some((hmon, mi))
+    }
+}
 
-    if got_rect && bounds.right > bounds.left && bounds.bottom > bounds.top {
-        let area_w = (bounds.right - bounds.left) as u32;
-        let area_h = (bounds.bottom - bounds.top) as u32;
-        // Keep full monitor width and 1px shy of full height so DWM does not treat the
-        // transparent overlay as an exclusive fullscreen window, while staying flush to bottom.
-        let win_w = area_w;
-        let win_h = area_h.saturating_sub(1).max(1);
-        let x = bounds.left;
-        let y = bounds.bottom - win_h as i32;
-        let _ = win.set_size(PhysicalSize::new(win_w, win_h));
-        let _ = win.set_position(PhysicalPosition::new(x, y));
+fn position_dock_window(app: &AppHandle) {
+    let Some(win) = app.get_webview_window("main") else {
+        return;
+    };
+    let Ok(hwnd_raw) = win.hwnd() else {
+        return;
+    };
+    let Some((_, mi)) = primary_monitor_info() else {
+        return;
+    };
+    let bounds = if taskbar::is_taskbar_hidden() {
+        mi.rcMonitor
+    } else {
+        mi.rcWork
+    };
+    let Some((x, y, w, h)) = compute_overlay_rect(bounds) else {
+        return;
+    };
+    // Atomic SetWindowPos keeps overlay flush to primary monitor bottom without stealing focus.
+    unsafe {
+        let _ = SetWindowPos(
+            HWND(hwnd_raw.0 as *mut _),
+            Some(HWND_TOPMOST),
+            x,
+            y,
+            w,
+            h,
+            SWP_NOACTIVATE,
+        );
     }
 }
 
@@ -775,6 +796,11 @@ fn start_hit_test_loop(
         let mut last_probe = Instant::now()
             .checked_sub(Duration::from_secs(1))
             .unwrap_or_else(Instant::now);
+        let mut tracked_bounds: Option<(i32, i32, i32, i32)> = None;
+        let mut mismatch_since: Option<Instant> = None;
+        let mut mismatch_count: u32 = 0;
+        let mut align_attempts: u32 = 0;
+        let mut align_cooldown_until: Option<Instant> = None;
 
         loop {
             std::thread::sleep(Duration::from_millis(24));
@@ -788,23 +814,20 @@ fn start_hit_test_loop(
             let hwnd = HWND(hwnd_raw.0 as *mut _);
             let mut wr = RECT::default();
             let mut pt = POINT::default();
-            let mut mon_rect = RECT::default();
-            let (got, hmon) = unsafe {
-                let rect_ok = GetWindowRect(hwnd, &mut wr).is_ok() && GetCursorPos(&mut pt).is_ok();
-                let hmon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTOPRIMARY);
-                let mut mi = MONITORINFO {
-                    cbSize: std::mem::size_of::<MONITORINFO>() as u32,
-                    ..Default::default()
-                };
-                let mon_ok = GetMonitorInfoW(hmon, &mut mi).as_bool();
-                if mon_ok {
-                    mon_rect = mi.rcMonitor;
-                }
-                (rect_ok && mon_ok, hmon)
+            let rect_ok =
+                unsafe { GetWindowRect(hwnd, &mut wr).is_ok() && GetCursorPos(&mut pt).is_ok() };
+            let Some((hmon, mi)) = primary_monitor_info() else {
+                continue;
             };
-            if !got {
+            if !rect_ok {
                 continue;
             }
+            let mon_rect = mi.rcMonitor;
+            let target_bounds = if taskbar::is_taskbar_hidden() {
+                mi.rcMonitor
+            } else {
+                mi.rcWork
+            };
 
             let ldown = unsafe { (GetAsyncKeyState(VK_LBUTTON.0 as i32) as u16 & 0x8000) != 0 };
             let rdown = unsafe { (GetAsyncKeyState(VK_RBUTTON.0 as i32) as u16 & 0x8000) != 0 };
@@ -824,10 +847,15 @@ fn start_hit_test_loop(
                 (hit_any, st.has_popup_open, st.is_dragging, dpr)
             };
 
-            let (dock_mode, is_glass) = {
+            let (dock_mode, is_glass, replace_taskbar, no_replace) = {
                 let state = app.state::<AppState>();
                 let cfg = lock_unpoison(&state.config);
-                (cfg.dock_mode, cfg.size_mode == "glass")
+                (
+                    cfg.dock_mode,
+                    cfg.size_mode == "glass",
+                    cfg.replace_taskbar,
+                    state.no_replace,
+                )
             };
 
             let now = Instant::now();
@@ -838,6 +866,52 @@ fn start_hit_test_loop(
                 let strip_h_px = (strip_h_logical * dpr).round().max(48.0) as i32;
                 env = visibility::probe_environment(dock_mode, hmon, mon_rect, strip_h_px);
                 last_probe = now;
+
+                if let Some(exp @ (ex, ey, ew, eh)) = compute_overlay_rect(target_bounds) {
+                    let bounds_mismatch = wr.left != ex
+                        || wr.top != ey
+                        || wr.right != ex + ew
+                        || wr.bottom != ey + eh;
+
+                    if tracked_bounds != Some(exp) {
+                        // Target monitor geometry changed (e.g. DPMS wake / resolution / DPI).
+                        // Reset debounce so we wait for topology to settle before repositioning.
+                        tracked_bounds = Some(exp);
+                        mismatch_since = bounds_mismatch.then_some(now);
+                        mismatch_count = u32::from(bounds_mismatch);
+                        align_attempts = 0;
+                        align_cooldown_until = None;
+                    } else if !bounds_mismatch {
+                        mismatch_since = None;
+                        mismatch_count = 0;
+                        align_attempts = 0;
+                        align_cooldown_until = None;
+                    } else if align_cooldown_until.is_none_or(|until| now >= until) {
+                        mismatch_count = mismatch_count.saturating_add(1);
+                        let since = *mismatch_since.get_or_insert(now);
+                        if mismatch_count >= 2
+                            && now.saturating_duration_since(since) >= Duration::from_millis(360)
+                        {
+                            if !no_replace && replace_taskbar && taskbar::is_taskbar_hidden() {
+                                taskbar::ensure_hidden_if_visible();
+                            }
+                            position_dock_window(&app);
+                            let _ = app.emit("dock://window-bounds-changed", ());
+                            mismatch_since = None;
+                            mismatch_count = 0;
+                            align_attempts = align_attempts.saturating_add(1);
+                            if align_attempts >= 3 {
+                                align_cooldown_until = Some(now + Duration::from_secs(2));
+                                align_attempts = 0;
+                            }
+                        }
+                    }
+                } else {
+                    // Ignore transient degenerate monitor rectangles (e.g. 0x0 during DPMS sleep).
+                    tracked_bounds = None;
+                    mismatch_since = None;
+                    mismatch_count = 0;
+                }
             }
 
             let hot_edge = visibility::is_cursor_on_hot_edge(pt, &mon_rect);
@@ -940,8 +1014,8 @@ fn tray_win_key_label(lang: Language, enabled: bool) -> &'static str {
 
 fn tray_tooltip(lang: Language) -> &'static str {
     match lang {
-        Language::Ru => "dockdock v0.8.0 · Ctrl+Alt+Shift+Q — выход и возврат панели Windows",
-        Language::En => "dockdock v0.8.0 · Ctrl+Alt+Shift+Q — exit & restore taskbar",
+        Language::Ru => "dockdock v0.8.1 · Ctrl+Alt+Shift+Q — выход и возврат панели Windows",
+        Language::En => "dockdock v0.8.1 · Ctrl+Alt+Shift+Q — exit & restore taskbar",
     }
 }
 
@@ -1209,4 +1283,54 @@ fn main() {
             taskbar::restore_windows_taskbar();
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn compute_overlay_rect_handles_monitor_and_workarea() {
+        let mon_1440p = RECT {
+            left: 0,
+            top: 0,
+            right: 2560,
+            bottom: 1440,
+        };
+        assert_eq!(compute_overlay_rect(mon_1440p), Some((0, 1, 2560, 1439)));
+
+        let work_with_taskbar = RECT {
+            left: 0,
+            top: 0,
+            right: 2560,
+            bottom: 1392,
+        };
+        assert_eq!(
+            compute_overlay_rect(work_with_taskbar),
+            Some((0, 1, 2560, 1391))
+        );
+    }
+
+    #[test]
+    fn compute_overlay_rect_rejects_degenerate_bounds() {
+        assert_eq!(compute_overlay_rect(RECT::default()), None);
+        assert_eq!(
+            compute_overlay_rect(RECT {
+                left: 0,
+                top: 0,
+                right: 100,
+                bottom: 100,
+            }),
+            None
+        );
+        assert_eq!(
+            compute_overlay_rect(RECT {
+                left: 500,
+                top: 200,
+                right: 300,
+                bottom: 100,
+            }),
+            None
+        );
+    }
 }

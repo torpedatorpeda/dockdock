@@ -1,5 +1,5 @@
 #define MyAppName "dockdock"
-#define MyAppVersion "0.8.0"
+#define MyAppVersion "0.8.1"
 #define MyAppExeName "dockdock.exe"
 #ifndef MyAppExePath
   #define MyAppExePath "..\target\release\" + MyAppExeName

@@ -3751,6 +3751,7 @@
   if (widgetSlot) ro.observe(widgetSlot);
   if (usageMorph) ro.observe(usageMorph);
   if (sysMorph) ro.observe(sysMorph);
+  window.addEventListener('resize', () => syncHitRects());
 
   // ---------- EVENT WIRING ----------
   // M3 Ripple delegation & Neighbor Cushion for all dock icons and Start button
@@ -4305,6 +4306,10 @@
       await listen('dock://language-updated', (ev) => {
         const nextLang = typeof ev.payload === 'string' ? ev.payload : ev.payload?.language;
         if (nextLang) applyLanguage(nextLang, { persist: false });
+      });
+      await listen('dock://window-bounds-changed', () => {
+        syncHitRects();
+        scheduleHitSync(300);
       });
       await listen('dock://dismiss-popups', () => {
         setMode(null);

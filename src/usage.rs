@@ -86,7 +86,7 @@ fn parse_rfc3339_utc_to_unix(s: &str) -> Option<i64> {
 
 fn winhttp_get_json(host: &str, path: &str, access_token: &str, account_id: &str) -> Result<String, String> {
     unsafe {
-        let ua = to_wide_null("dockdock/0.8.0");
+        let ua = to_wide_null("dockdock/0.8.1");
         let h_session = WinHttpOpen(
             PCWSTR(ua.as_ptr()),
             WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
