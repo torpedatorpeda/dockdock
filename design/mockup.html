@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  .wallpaper {
+    background:
+      radial-gradient(640px 320px at 50% 60%, rgba(37, 99, 235, 0.50), transparent 65%),
+      radial-gradient(480px 260px at 26% 42%, rgba(56, 189, 248, 0.22), transparent 60%),
+      radial-gradient(440px 260px at 78% 36%, rgba(30, 64, 175, 0.42), transparent 65%),
+      linear-gradient(145deg, #061024 0%, #0a1b3d 52%, #050c1b 100%);
+  }
+  .liquid-glass {
+    background: linear-gradient(180deg, rgba(44, 58, 88, 0.62) 0%, rgba(18, 25, 42, 0.58) 52%, rgba(28, 39, 64, 0.66) 100%);
+    backdrop-filter: blur(26px) saturate(175%);
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.46),
+      inset 0 -1px 0 rgba(160, 200, 255, 0.16),
+      0 18px 46px rgba(0, 0, 0, 0.56);
+  }
+      <!-- Subtle, clean tray item (micro-wave happens on the glass contour itself!) -->
+  .tray-chip {
+    border-radius: 999px;
+    padding: 5px 8px;
+    transition: transform 180ms cubic-bezier(0.22, 1.35, 0.36, 1),
+                color 180ms ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .tray-chip:hover {
+    transform: translateY(-2px) scale(1.06);
+    color: #fff;
+  }
+  .tray-chip:active {
+    transform: translateY(0) scale(0.97);
+  }
+  /* Clean subtle tray item (micro-wave happens on the glass contour itself!) */
+  /* Joyful liquid-spring morphing AI Usage capsule */
+  .usage-morph {
+    position: relative;
+    border-radius: 28px;
+    transition: width 420ms cubic-bezier(0.34, 1.42, 0.56, 1),
+                border-radius 380ms cubic-bezier(0.34, 1.35, 0.56, 1),
+                box-shadow 300ms ease,
+                transform 260ms cubic-bezier(0.34, 1.5, 0.64, 1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    cursor: pointer;
+  }
+  .usage-morph:not(.expanded):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.56),
+      0 18px 40px rgba(0, 0, 0, 0.58),
+      0 0 22px rgba(96, 165, 250, 0.16);
+  }
+  .usage-morph.expanded {
+    border-radius: 24px;
+    cursor: default;
+  }
+  /* Specular shimmer sweep when expanding */
+  .usage-shimmer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 50%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  .usage-morph.expanded .usage-shimmer {
+    animation: glassSweep 680ms ease-out 60ms forwards;
+  }
+  @keyframes glassSweep {
+    from { transform: translateX(-120%); }
+    to   { transform: translateX(130%); }
+  }
+  .usage-details {
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 440ms cubic-bezier(0.34, 1.32, 0.56, 1),
+                opacity 220ms ease,
+                padding 320ms ease;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 0 14px;
+  }
+  .usage-morph.expanded .usage-details {
+    max-height: 365px;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 13px 14px 10px 14px;
+  }
+  /* Staggered blur-to-crisp reveal for header, cards & footer */
+  .stagger-item {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    filter: blur(4px);
+    transition: opacity 280ms ease,
+                transform 380ms cubic-bezier(0.22, 1.35, 0.36, 1),
+                filter 280ms ease;
+  }
+  .usage-morph.expanded .stagger-item {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  .usage-morph.expanded .stagger-1 { transition-delay: 60ms; }
+  .usage-morph.expanded .stagger-2 { transition-delay: 115ms; }
+  .usage-morph.expanded .stagger-3 { transition-delay: 175ms; }
+  .usage-morph.expanded .stagger-4 { transition-delay: 230ms; }
+
+  /* Animated fill bars inside expanded AI Usage */
+  .bar-fill {
+    width: 0%;
+    transition: width 560ms cubic-bezier(0.22, 1.15, 0.36, 1);
+  }
+  .usage-morph.expanded .bar-fill {
+    width: var(--target-w);
+  }
+  .usage-morph.expanded .bar-d1 { transition-delay: 180ms; }
+  .usage-morph.expanded .bar-d2 { transition-delay: 230ms; }
+  .usage-morph.expanded .bar-d3 { transition-delay: 280ms; }
+  .usage-morph.expanded .bar-d4 { transition-delay: 330ms; }
+  .usage-morph.expanded .bar-d5 { transition-delay: 380ms; }
+  .usage-morph.expanded .bar-d6 { transition-delay: 430ms; }
+
+  .usage-bar-wrap {
+    padding: 0 16px;
+    height: 54px;
+    transition: border-top-color 220ms ease, background 220ms ease;
+    border-top: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .usage-morph.expanded .usage-bar-wrap {
+    border-top-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .dock-icon {
+    transition: transform 95ms linear, margin 95ms linear;
+    transform-origin: bottom center;
+  }
+  /* Signature unified Liquid Glass motion language:
+     Elastic rise from anchor + specular shimmer sweep + blur-to-crisp stagger */
+  .liquid-open {
+    animation: liquidUnfurl 420ms cubic-bezier(0.34, 1.38, 0.56, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+  @keyframes liquidUnfurl {
+    0%   { opacity: 0; transform: translateY(18px) scale(0.92); filter: blur(6px); }
+    65%  { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+  .liquid-shimmer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 50%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  .is-open .liquid-shimmer,
+  .usage-morph.expanded .usage-shimmer {
+    animation: glassSweep 680ms ease-out 60ms forwards;
+  }
+  .row-reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(3px);
+    animation: rowFlow 320ms cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+  }
+  @keyframes rowFlow {
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  .start-enter {
+    transform-origin: bottom center;
+  }
+  .tray-origin {
+    transform-origin: bottom center;
+  }
+  .ctx-origin {
+    transform-origin: top left;
+  }
+</style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1 space-y-2 min-w-0">
+    <!-- Control strip -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1 text-xs">
+      <div class="flex items-center gap-1.5">
+        <button id="btn-idle" class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)] hover:opacity-90 transition cursor-pointer">Только док</button>
+        <button id="btn-start" class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)] hover:opacity-90 transition cursor-pointer">Пуск + ПКМ</button>
+        <button id="btn-tray" class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)] hover:opacity-90 transition cursor-pointer">Трей (^)</button>
+        <button id="btn-usage" class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)] hover:opacity-90 transition cursor-pointer">AI Usage (полный)</button>
+      </div>
+      <span class="text-[var(--muted-foreground)]">Наведи на Пуск, иконки и элементы трея (РУ, Wi-Fi, часы)</span>
+    </div>
+
+    <!-- Desktop canvas -->
+    <div id="desktop" class="wallpaper relative w-full rounded-2xl overflow-hidden border border-white/15 select-none" style="height: 472px;">
+      <div class="absolute top-3 left-4 text-xs text-white/40 tracking-wide">Концепт v5 · Единая физика Liquid Glass (Док · Пуск · ПКМ · Трей · AI Usage)</div>
+
+      <!-- FULL GLASS DOCK START MENU -->
+      <div id="start-panel" class="liquid-glass start-enter liquid-open hidden absolute left-4 right-4 bottom-[74px] mx-auto max-w-[680px] rounded-3xl p-4 text-white z-30">
+        <div class="liquid-shimmer"></div>
+        <!-- Search bar -->
+        <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/[0.07] border border-white/18 mb-3">
+          <svg class="w-4 h-4 text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="app-search" type="text" placeholder="Поиск приложения" class="bg-transparent outline-none text-xs text-white placeholder-white/45 w-full" />
+        </div>
+
+        <div id="start-grid-top" class="grid grid-cols-6 sm:grid-cols-9 gap-y-2.5 gap-x-1 mb-2"></div>
+        <div class="text-xs text-white/50 px-1 mb-2 mt-1">Остальные</div>
+        <div id="start-grid-rest" class="grid grid-cols-6 sm:grid-cols-9 gap-y-2.5 gap-x-1 mb-3"></div>
+
+        <!-- Footer bar -->
+        <div class="flex items-center justify-between pt-2.5 border-t border-white/12 text-xs">
+          <button class="px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-white/80 hover:bg-white/14 transition cursor-pointer shrink-0">📱 Телефон</button>
+          <div class="hidden sm:flex items-center gap-3 text-white/60">
+            <span>CPU <strong class="text-white/85 font-medium">18%</strong></span>
+            <span>RAM <strong class="text-white/85 font-medium">36%</strong></span>
+            <span>Работает <strong class="text-white/85 font-medium">22 ч 35 мин</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/15 hover:bg-white/16 flex items-center justify-center transition cursor-pointer" title="Wi-Fi">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M12 20h.01"/></svg>
+            </button>
+            <button class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/15 hover:bg-white/16 flex items-center justify-center transition cursor-pointer" title="Настройки">⚙</button>
+            <button class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/15 hover:bg-white/16 flex items-center justify-center transition cursor-pointer" title="Питание">⏻</button>
+          </div>
+        </div>
+
+        <!-- EXACT right-click menu from user's screenshot #1 -->
+        <div id="ctx-menu" class="liquid-glass ctx-origin liquid-open hidden absolute left-[120px] top-[72px] w-[240px] rounded-2xl p-2 text-xs text-white/92 z-40">
+          <div class="liquid-shimmer"></div>
+          <div class="px-2.5 py-1.5 text-white/55 font-medium truncate" id="ctx-title">Excel</div>
+          <button class="ctx-action w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/12 transition cursor-pointer">Открыть</button>
+          <button class="ctx-action w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/12 transition cursor-pointer">Запуск от имени администратора</button>
+          <button class="ctx-action w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/12 transition cursor-pointer">Расположение файла</button>
+          <button class="ctx-action w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/12 transition cursor-pointer">Закрепить в доке</button>
+          <button class="ctx-action w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/12 transition cursor-pointer">Закрепить вверху меню</button>
+          <div class="h-px bg-white/14 my-1.5 mx-1"></div>
+          <button id="ctx-uninstall" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-rose-500/20 hover:text-rose-200 transition cursor-pointer">Удалить...</button>
+        </div>
+      </div>
+
+      <!-- SYSTEM TRAY: FULL list, ZERO scrollbar, unified Liquid Glass unfurl! -->
+      <div id="tray-panel" class="liquid-glass tray-origin liquid-open hidden absolute bottom-[76px] w-[248px] rounded-3xl py-2.5 text-white z-30" style="left: 50%;">
+        <div class="liquid-shimmer"></div>
+        <div class="px-4 pb-2 mb-1 border-b border-white/12 flex items-center justify-between">
+          <span class="text-xs font-medium text-white/60">Фоновые программы</span>
+          <span id="tray-count" class="text-xs text-white/40 tabular-nums">9</span>
+        </div>
+        <div id="tray-list" class="flex flex-col px-1.5 gap-0.5"></div>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" class="liquid-glass hidden absolute top-3 right-3 px-3 py-1.5 rounded-xl text-xs text-white z-40"></div>
+
+      <!-- BOTTOM BAR ROW -->
+      <div class="absolute left-0 right-0 bottom-3 flex items-end justify-center px-2 gap-2.5 z-20">
+        <!-- LIQUID WAVE DOCK CAPSULE (Start button + ALL app icons share ONE smooth continuous wave!) -->
+        <div id="dock-shell" class="relative flex items-end shrink-0" style="height: 82px;">
+          <svg id="dock-svg" class="absolute inset-0 w-full h-full pointer-events-none" style="overflow: visible; filter: drop-shadow(0 14px 28px rgba(0,0,0,0.52));">
+            <defs>
+              <linearGradient id="dockFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(52, 68, 102, 0.66)"/>
+                <stop offset="52%" stop-color="rgba(18, 25, 42, 0.60)"/>
+                <stop offset="100%" stop-color="rgba(30, 42, 68, 0.70)"/>
+              </linearGradient>
+              <linearGradient id="dockRim" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(235, 245, 255, 0.62)"/>
+                <stop offset="50%" stop-color="rgba(190, 215, 250, 0.24)"/>
+                <stop offset="100%" stop-color="rgba(215, 232, 255, 0.36)"/>
+              </linearGradient>
+            </defs>
+            <path id="dock-path" fill="url(#dockFill)" stroke="url(#dockRim)" stroke-width="1.2"/>
+          </svg>
+
+          <div id="dock-content" class="relative z-10 flex items-end h-[56px] px-3.5 pb-[9px] gap-1">
+            <!-- Unified group: Start + all app icons react smoothly to the SAME wave! -->
+            <div id="dock-icons" class="flex items-end gap-1">
+              <button id="dock-start" class="dock-icon relative w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer shrink-0" title="Пуск">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="8.2" height="8.2" rx="1.8" fill="#60a5fa"/>
+                  <rect x="12.8" y="3" width="8.2" height="8.2" rx="1.8" fill="#60a5fa"/>
+                  <rect x="3" y="12.8" width="8.2" height="8.2" rx="1.8" fill="#38bdf8"/>
+                  <rect x="12.8" y="12.8" width="8.2" height="8.2" rx="1.8" fill="#38bdf8"/>
+                </svg>
+              </button>
+
+              <button class="dock-icon relative w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-amber-500/85 to-orange-700/95 border border-white/25 cursor-pointer shadow" title="Arke">
+                <span class="text-sm font-bold text-white">📁</span>
+                <span class="absolute -bottom-1.5 w-1 h-1 rounded-full bg-white/90"></span>
+              </button>
+              <button class="dock-icon relative w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 border border-white/25 cursor-pointer shadow" title="Zen">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>
+                <span class="absolute -bottom-1.5 w-1 h-1 rounded-full bg-white/90"></span>
+              </button>
+              <button class="dock-icon relative w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-sky-300 to-indigo-500 border border-white/35 cursor-pointer shadow" title="Codex">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5zm0 3.2L17 8v8l-5 3-5-3V8l5-2.8z"/></svg>
+                <span class="absolute -bottom-1.5 w-1 h-1 rounded-full bg-white/90"></span>
+              </button>
+              <button class="dock-icon relative w-9 h-9 rounded-xl flex items-center justify-center bg-white border border-white/40 cursor-pointer shadow" title="Antigravity">
+                <span class="text-sm font-black bg-gradient-to-r from-blue-500 via-violet-500 to-orange-500 bg-clip-text text-transparent">A</span>
+                <span class="absolute -bottom-1.5 w-1 h-1 rounded-full bg-white/90"></span>
+              </button>
+              <button class="dock-icon relative w-9 h-9 rounded-xl flex items-center justify-center bg-white border border-white/40 cursor-pointer shadow" title="bb">
+                <span class="text-sm font-black italic text-slate-900">bb</span>
+                <span class="absolute -bottom-1.5 w-1 h-1 rounded-full bg-white/90"></span>
+              </button>
+              <button class="dock-icon relative w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-sky-400 to-blue-600 border border-white/25 cursor-pointer shadow" title="Telegram">
+                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6z"/></svg>
+                <span class="absolute -bottom-1.5 w-1 h-1 rounded-full bg-white/90"></span>
+              </button>
+            </div>
+
+            <div class="w-px h-7 bg-white/20 mx-1.5 mb-1 shrink-0"></div>
+
+            <!-- Tray with subtle, neutral tactile hover pills (NOT a wave!) -->
+            <div class="flex items-center gap-0.5 text-white/90 text-xs shrink-0">
+              <button id="dock-tray-btn" class="tray-chip" title="Трей">
+                <span id="tray-chev" class="inline-block opacity-80 transition-transform duration-200">^</span>
+              </button>
+              <button class="tray-chip font-semibold" title="Язык ввода">РУ</button>
+              <button class="tray-chip flex items-center gap-1.5" title="Центр управления">
+                <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M12 20h.01"/></svg>
+                <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7"/></svg>
+              </button>
+              <button class="tray-chip leading-tight text-right" title="Календарь и время">
+                <div class="font-semibold text-xs text-white">00:47</div>
+                <div class="text-white/60" style="font-size: 10px;">пт, 25 дек.</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNIFIED LIQUID GLASS AI USAGE MORPH (spring + stagger + animated bars + shimmer!) -->
+        <div id="usage-morph" class="usage-morph liquid-glass shrink-0" style="width: 282px;">
+          <div class="usage-shimmer"></div>
+          <div class="usage-details text-white">
+            <div class="stagger-item stagger-1 flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-semibold tracking-tight text-white">AI Usage</span>
+                <span class="text-xs text-white/45">· live</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button id="refresh-mock" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-xs cursor-pointer transition" title="Обновить">↻</button>
+                <button id="collapse-usage" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-xs cursor-pointer transition" title="Свернуть">⌄</button>
+              </div>
+            </div>
+
+            <!-- Codex -->
+            <div class="stagger-item stagger-2 rounded-2xl bg-white/[0.06] border border-white/12 p-2.5 mb-2 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Codex</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-300 font-semibold leading-none">PLUS</span>
+              </div>
+              <div class="flex justify-between text-xs text-white/75"><span>5ч · сброс 4ч 59м</span><span class="text-emerald-300 font-semibold tabular-nums">100%</span></div>
+              <div class="h-1.5 rounded-full bg-white/12 overflow-hidden"><div class="bar-fill bar-d1 h-full bg-emerald-400 rounded-full" style="--target-w: 100%"></div></div>
+              <div class="flex justify-between text-xs text-white/75"><span>Неделя · сброс 4д 21ч</span><span class="text-emerald-300 font-semibold tabular-nums">74%</span></div>
+              <div class="h-1.5 rounded-full bg-white/12 overflow-hidden"><div class="bar-fill bar-d2 h-full bg-emerald-400/85 rounded-full" style="--target-w: 74%"></div></div>
+            </div>
+
+            <!-- Antigravity -->
+            <div class="stagger-item stagger-3 rounded-2xl bg-white/[0.06] border border-white/12 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Antigravity</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-300 font-semibold leading-none">GEMINI</span>
+              </div>
+              <div class="flex justify-between text-xs text-white/75"><span>Gemini 5ч · 2ч 06м</span><span class="text-sky-300 font-semibold tabular-nums">94%</span></div>
+              <div class="h-1.5 rounded-full bg-white/12 overflow-hidden"><div class="bar-fill bar-d3 h-full bg-sky-400 rounded-full" style="--target-w: 94%"></div></div>
+              <div class="flex justify-between text-xs text-white/75"><span>Gemini нед · 3д 18ч</span><span class="text-sky-300 font-semibold tabular-nums">75%</span></div>
+              <div class="h-1.5 rounded-full bg-white/12 overflow-hidden"><div class="bar-fill bar-d4 h-full bg-sky-400/85 rounded-full" style="--target-w: 75%"></div></div>
+              <div class="h-px bg-white/12 my-1"></div>
+              <div class="flex justify-between text-xs text-white/70"><span>Claude / GPT · 5ч</span><span class="text-violet-300 font-semibold tabular-nums">100%</span></div>
+              <div class="h-1.5 rounded-full bg-white/12 overflow-hidden"><div class="bar-fill bar-d5 h-full bg-violet-400 rounded-full" style="--target-w: 100%"></div></div>
+              <div class="flex justify-between text-xs text-white/70"><span>Claude / GPT · неделя</span><span class="text-violet-300 font-semibold tabular-nums">100%</span></div>
+              <div class="h-1.5 rounded-full bg-white/12 overflow-hidden"><div class="bar-fill bar-d6 h-full bg-violet-400/85 rounded-full" style="--target-w: 100%"></div></div>
+            </div>
+            <div id="updated-lbl" class="stagger-item stagger-4 text-right text-xs text-white/40 mt-2">Обновлено 00:54</div>
+          </div>
+
+          <!-- Single-line crisp summary bar (zero wrap, zero clip!) -->
+          <div id="usage-bar-toggle" class="usage-bar-wrap flex items-center justify-between gap-3">
+            <div class="flex flex-col items-start shrink-0">
+              <div class="flex items-center gap-1.5 text-xs leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span class="text-white/80 font-semibold">CDX</span>
+                <span class="text-white font-bold tabular-nums">100%</span>
+                <span class="text-white/55 tabular-nums">· 74%</span>
+              </div>
+              <div class="flex gap-1.5 mt-1.5">
+                <div class="w-14 h-1 rounded-full bg-white/15 overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:100%"></div></div>
+                <div class="w-10 h-1 rounded-full bg-white/15 overflow-hidden"><div class="h-full bg-emerald-400/85 rounded-full" style="width:74%"></div></div>
+              </div>
+            </div>
+            <div class="w-px h-6 bg-white/15 shrink-0"></div>
+            <div class="flex flex-col items-start shrink-0">
+              <div class="flex items-center gap-1.5 text-xs leading-none whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                <span class="text-white/80 font-semibold">AGY</span>
+                <span class="text-white font-bold tabular-nums">94%</span>
+                <span class="text-white/55 tabular-nums">· 75%</span>
+              </div>
+              <div class="flex gap-1.5 mt-1.5">
+                <div class="w-14 h-1 rounded-full bg-white/15 overflow-hidden"><div class="h-full bg-sky-400 rounded-full" style="width:94%"></div></div>
+                <div class="w-10 h-1 rounded-full bg-white/15 overflow-hidden"><div class="h-full bg-sky-400/85 rounded-full" style="width:75%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const topApps = [
+    { name: 'Claude', icon: '✳', bg: 'from-orange-400 to-amber-600' },
+    { name: 'CurseForge', icon: '⚒', bg: 'from-zinc-700 to-zinc-900' },
+    { name: 'Discord', icon: '◈', bg: 'from-indigo-400 to-indigo-600' },
+    { name: 'Excel', icon: 'X', bg: 'from-emerald-500 to-green-700' },
+    { name: 'NVIDIA', icon: '◈', bg: 'from-lime-500 to-green-700' },
+    { name: 'PowerPoint', icon: 'P', bg: 'from-orange-500 to-red-600' },
+    { name: 'PowerShell', icon: '>_', bg: 'from-sky-500 to-blue-700' },
+    { name: 'Riot', icon: 'R', bg: 'from-red-500 to-rose-700' },
+    { name: 'Steam', icon: '◎', bg: 'from-slate-600 to-slate-900' }
+  ];
+  const restApps = [
+    { name: '7-Zip', icon: '7z', bg: 'from-zinc-600 to-zinc-800' },
+    { name: 'Antigravity', icon: 'A', bg: 'from-blue-500 to-violet-600' },
+    { name: 'Arke', icon: '📁', bg: 'from-amber-500 to-orange-700' },
+    { name: 'Battle.net', icon: 'B', bg: 'from-sky-400 to-blue-700' },
+    { name: 'bb', icon: 'bb', bg: 'from-slate-100 to-slate-300', dark: true },
+    { name: 'Bitwarden', icon: '🛡', bg: 'from-blue-500 to-blue-700' },
+    { name: 'ChatGPT', icon: '◉', bg: 'from-slate-100 to-slate-300', dark: true },
+    { name: 'Everything', icon: '🔍', bg: 'from-amber-400 to-orange-600' },
+    { name: 'Gemini', icon: '✦', bg: 'from-sky-400 to-fuchsia-500' }
+  ];
+
+  const startPanel = document.getElementById('start-panel');
+  const trayPanel = document.getElementById('tray-panel');
+  const trayList = document.getElementById('tray-list');
+  const trayCount = document.getElementById('tray-count');
+  const trayChev = document.getElementById('tray-chev');
+  const usageMorph = document.getElementById('usage-morph');
+  const ctxMenu = document.getElementById('ctx-menu');
+  const ctxTitle = document.getElementById('ctx-title');
+  const toast = document.getElementById('toast');
+
+  let trayItems = [
+    { name: 'Bitwarden', icon: '🛡', bg: 'from-blue-500 to-blue-700' },
+    { name: 'Everything', icon: '🔍', bg: 'from-amber-400 to-orange-600' },
+    { name: 'Notion', icon: 'N', bg: 'from-slate-100 to-slate-300', dark: true },
+    { name: 'Arke', icon: '📁', bg: 'from-amber-500 to-orange-700' },
+    { name: 'Vanguard Tray', icon: 'V', bg: 'from-rose-500 to-red-800' },
+    { name: 'Zen', icon: '◎', bg: 'from-slate-700 to-slate-950' },
+    { name: 'Codex', icon: '◈', bg: 'from-sky-400 to-indigo-500' },
+    { name: 'Antigravity', icon: 'A', bg: 'from-blue-500 to-violet-600' },
+    { name: 'PowerToys', icon: '▤', bg: 'from-emerald-400 to-sky-600' }
+  ];
+
+  function renderTray(animate = false) {
+    trayList.innerHTML = '';
+    trayCount.textContent = trayItems.length;
+    trayItems.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'group flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl hover:bg-white/10 transition cursor-pointer' + (animate ? ' row-reveal' : '');
+      if (animate) row.style.animationDelay = (40 + idx * 28) + 'ms';
+      row.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-5 h-5 rounded-md bg-gradient-to-br ${item.bg} flex items-center justify-center font-bold ${item.dark ? 'text-slate-900' : 'text-white'} shrink-0 shadow" style="font-size: 11px;">${item.icon}</div>
+          <span class="text-xs text-white/90 truncate">${item.name}</span>
+        </div>
+        <button class="tray-close-btn opacity-0 group-hover:opacity-100 w-5 h-5 rounded-md hover:bg-rose-500/25 text-white/60 hover:text-rose-200 flex items-center justify-center transition cursor-pointer shrink-0" title="Закрыть">×</button>
+      `;
+      row.onclick = () => showToast('Открыто: ' + item.name);
+      row.querySelector('.tray-close-btn').onclick = (e) => {
+        e.stopPropagation();
+        trayItems.splice(idx, 1);
+        renderTray(false);
+        showToast('Мгновенно закрыто: ' + item.name);
+      };
+      trayList.appendChild(row);
+    });
+  }
+  renderTray(false);
+
+  function makeAppTile(a) {
+    const btn = document.createElement('button');
+    btn.className = 'flex flex-col items-center gap-1 p-1 rounded-xl hover:bg-white/10 transition cursor-pointer';
+    btn.innerHTML = `
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${a.bg} flex items-center justify-center font-bold text-xs ${a.dark ? 'text-slate-900 italic' : 'text-white'} shadow">${a.icon}</div>
+      <span class="text-white/85 truncate w-full text-center" style="font-size: 11px;">${a.name}</span>
+    `;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      ctxTitle.textContent = a.name;
+      ctxMenu.classList.remove('hidden');
+    };
+    return btn;
+  }
+
+  function renderStart(filter = '') {
+    const q = filter.trim().toLowerCase();
+    const gTop = document.getElementById('start-grid-top');
+    const gRest = document.getElementById('start-grid-rest');
+    gTop.innerHTML = '';
+    gRest.innerHTML = '';
+    topApps.filter(a => a.name.toLowerCase().includes(q)).forEach(a => gTop.appendChild(makeAppTile(a)));
+    restApps.filter(a => a.name.toLowerCase().includes(q)).forEach(a => gRest.appendChild(makeAppTile(a)));
+  }
+  renderStart();
+  document.getElementById('app-search').addEventListener('input', (e) => renderStart(e.target.value));
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add('hidden'), 1900);
+  }
+
+  function replayOpen(el) {
+    el.classList.remove('is-open', 'liquid-open');
+    void el.offsetWidth;
+    el.classList.add('liquid-open', 'is-open');
+  }
+
+  function setMode(mode) {
+    const showStart = mode === 'start';
+    const showTray = mode === 'tray';
+    startPanel.classList.toggle('hidden', !showStart);
+    trayPanel.classList.toggle('hidden', !showTray);
+    usageMorph.classList.toggle('expanded', mode === 'usage');
+    usageMorph.style.width = mode === 'usage' ? '320px' : '282px';
+    trayChev.style.transform = showTray ? 'rotate(180deg)' : '';
+    if (showStart) {
+      replayOpen(startPanel);
+      ctxTitle.textContent = 'Excel';
+      ctxMenu.classList.remove('hidden');
+      replayOpen(ctxMenu);
+    } else {
+      ctxMenu.classList.add('hidden');
+    }
+    if (showTray) {
+      const dRect = document.getElementById('desktop').getBoundingClientRect();
+      const bRect = document.getElementById('dock-tray-btn').getBoundingClientRect();
+      const centerX = bRect.left - dRect.left + bRect.width / 2;
+      const leftPx = Math.max(12, Math.min(dRect.width - 260, centerX - 124));
+      trayPanel.style.left = leftPx + 'px';
+      trayPanel.style.transform = '';
+      renderTray(true);
+      replayOpen(trayPanel);
+    }
+    ['btn-idle', 'btn-start', 'btn-tray', 'btn-usage'].forEach(id => {
+      const el = document.getElementById(id);
+      const active = (id === 'btn-idle' && mode === 'idle') || (id === 'btn-start' && mode === 'start') || (id === 'btn-tray' && mode === 'tray') || (id === 'btn-usage' && mode === 'usage');
+      el.style.borderColor = active ? 'var(--primary)' : 'var(--card-border)';
+    });
+  }
+
+  document.getElementById('btn-idle').onclick = () => setMode('idle');
+  document.getElementById('btn-start').onclick = () => setMode('start');
+  document.getElementById('btn-tray').onclick = () => setMode('tray');
+  document.getElementById('btn-usage').onclick = () => setMode('usage');
+  document.getElementById('dock-start').onclick = () => setMode(startPanel.classList.contains('hidden') ? 'start' : 'idle');
+  document.getElementById('dock-tray-btn').onclick = () => setMode(trayPanel.classList.contains('hidden') ? 'tray' : 'idle');
+  document.getElementById('usage-bar-toggle').onclick = () => setMode(usageMorph.classList.contains('expanded') ? 'idle' : 'usage');
+  document.getElementById('collapse-usage').onclick = (e) => { e.stopPropagation(); setMode('idle'); };
+  document.getElementById('refresh-mock').onclick = (e) => { e.stopPropagation(); showToast('Квоты обновлены'); };
+  document.getElementById('ctx-uninstall').onclick = () => { showToast('Прямой деинсталлятор: ' + ctxTitle.textContent); ctxMenu.classList.add('hidden'); };
+  document.querySelectorAll('.ctx-action').forEach(b => b.onclick = () => { showToast(b.textContent + ': ' + ctxTitle.textContent); ctxMenu.classList.add('hidden'); });
+
+  // ---- Smooth continuous Gaussian LIQUID WAVE covering Start + ALL icons ----
+  const dockShell = document.getElementById('dock-shell');
+  const dockPath = document.getElementById('dock-path');
+  const dockIconsWrap = document.getElementById('dock-icons');
+  const icons = Array.from(dockIconsWrap.querySelectorAll('.dock-icon'));
+
+  const BASE_TOP = 26;
+  const BASE_BOT = 82;
+  const R = 28;
+
+  let waveTargetAmp = 0;
+  let waveCurrentAmp = 0;
+  let waveTargetX = 120;
+  let waveCurrentX = 120;
+
+  function drawDockWave() {
+    const w = dockShell.offsetWidth || 460;
+    waveCurrentAmp += (waveTargetAmp - waveCurrentAmp) * 0.2;
+    waveCurrentX += (waveTargetX - waveCurrentX) * 0.24;
+    if (Math.abs(waveCurrentAmp) < 0.05) waveCurrentAmp = 0;
+
+    // Continuous capsule height field H(x) — NO hard arc seam or fade cutoff!
+    const sigma = 56;
+    const baseH = BASE_BOT - BASE_TOP; // 56px
+
+    function bumpAt(x) {
+      const dist = (x - waveCurrentX) / sigma;
+      return waveCurrentAmp * Math.exp(-0.5 * dist * dist);
+    }
+
+    // Dynamic left & right cap radii swell smoothly with the wave!
+    const leftBump = bumpAt(18);
+    const rightBump = bumpAt(w - 18);
+    const rL = (baseH + leftBump) / 2;
+    const rR = (baseH + rightBump) / 2;
+    const topL = BASE_BOT - 2 * rL;
+    const topR = BASE_BOT - 2 * rR;
+    const cyL = BASE_BOT - rL;
+    const cyR = BASE_BOT - rR;
+
+    // Build top curve from left-cap tangent (rL, topL) to right-cap tangent (w - rR, topR)
+    // using cubic-smooth Hermite transition at cap endpoints so slope stays C1-continuous!
+    const steps = 64;
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const x = rL + (w - rR - rL) * t;
+      // Blend smoothly from exact topL at t=0 and topR at t=1 to raw Gaussian inside
+      const rawTop = BASE_TOP - bumpAt(x);
+      const blendL = Math.min(1, i / 12);
+      const blendR = Math.min(1, (steps - i) / 12);
+      const sL = blendL * blendL * (3 - 2 * blendL);
+      const sR = blendR * blendR * (3 - 2 * blendR);
+      const blended = rawTop * (sL * sR) + (topL * (1 - t) + topR * t) * (1 - sL * sR);
+      pts.push([x, blended]);
+    }
+
+    let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+    for (let i = 1; i < pts.length; i++) {
+      d += ` L ${pts[i][0].toFixed(2)} ${pts[i][1].toFixed(2)}`;
+    }
+
+    // Right semicircular cap (swells seamlessly with wave!)
+    d += ` A ${rR.toFixed(2)} ${rR.toFixed(2)} 0 0 1 ${w.toFixed(2)} ${cyR.toFixed(2)}`;
+    d += ` A ${rR.toFixed(2)} ${rR.toFixed(2)} 0 0 1 ${(w - rR).toFixed(2)} ${BASE_BOT.toFixed(2)}`;
+    // Flat bottom edge
+    d += ` L ${rL.toFixed(2)} ${BASE_BOT.toFixed(2)}`;
+    // Left semicircular cap (swells seamlessly with wave — EXACT Glass Dock feel!)
+    d += ` A ${rL.toFixed(2)} ${rL.toFixed(2)} 0 0 1 0 ${cyL.toFixed(2)}`;
+    d += ` A ${rL.toFixed(2)} ${rL.toFixed(2)} 0 0 1 ${rL.toFixed(2)} ${topL.toFixed(2)} Z`;
+
+    dockPath.setAttribute('d', d);
+    requestAnimationFrame(drawDockWave);
+  }
+  requestAnimationFrame(drawDockWave);
+
+  // ONE continuous liquid glass wave across ENTIRE dock:
+  // full wave (19px) over Start + apps, subtle micro-wave (6px) over tray!
+  const dockContent = document.getElementById('dock-content');
+  const trayArea = dockContent.querySelector('.flex.items-center.gap-0\\.5');
+
+  dockContent.addEventListener('mousemove', (e) => {
+    const shellRect = dockShell.getBoundingClientRect();
+    const iconsRect = dockIconsWrap.getBoundingClientRect();
+    waveTargetX = e.clientX - shellRect.left;
+
+    const overIcons = e.clientX <= iconsRect.right + 12;
+    if (overIcons) {
+      waveTargetAmp = 19; // full expressive liquid wave on Start + app icons
+      icons.forEach(icon => {
+        const r = icon.getBoundingClientRect();
+        const dist = Math.abs(e.clientX - (r.left + r.width / 2));
+        const scale = Math.max(1, 1.40 - dist / 128);
+        icon.style.transform = `scale(${scale.toFixed(3)}) translateY(${-(scale - 1) * 14}px)`;
+        const pad = ((scale - 1) * 11).toFixed(1);
+        icon.style.marginLeft = `${pad}px`;
+        icon.style.marginRight = `${pad}px`;
+      });
+    } else {
+      waveTargetAmp = 6.5; // gentle refined micro-wave on tray (^, РУ, Wi-Fi, clock)!
+      icons.forEach(icon => {
+        icon.style.transform = '';
+        icon.style.marginLeft = '';
+        icon.style.marginRight = '';
+      });
+    }
+  });
+
+  dockContent.addEventListener('mouseleave', () => {
+    waveTargetAmp = 0;
+    icons.forEach(icon => {
+      icon.style.transform = '';
+      icon.style.marginLeft = '';
+      icon.style.marginRight = '';
+    });
+  });
+
+  setMode('idle');
+</script>
+</body>
+</html>
