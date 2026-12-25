@@ -11,7 +11,10 @@ mod win_key;
 mod windows_list;
 
 use apps::UninstallResult;
-use config::{load_config, save_config, ActiveWidget, AppEntry, DockConfig, DockMode, Palette, ThemeMode};
+use config::{
+    load_config, save_config, ActiveWidget, AppEntry, DockConfig, DockMode, Language, Palette,
+    ThemeMode,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -51,6 +54,17 @@ struct HitState {
     is_dragging: bool,
 }
 
+#[derive(Clone)]
+struct TrayMenuHandles {
+    show: MenuItem<tauri::Wry>,
+    mode: MenuItem<tauri::Wry>,
+    win_key: MenuItem<tauri::Wry>,
+    restore: MenuItem<tauri::Wry>,
+    refresh: MenuItem<tauri::Wry>,
+    quit: MenuItem<tauri::Wry>,
+    tray_icon: tauri::tray::TrayIcon<tauri::Wry>,
+}
+
 struct AppState {
     config: Mutex<DockConfig>,
     save_lock: Mutex<()>,
@@ -61,6 +75,7 @@ struct AppState {
     no_replace: bool,
     uninstall_watch_active: Arc<AtomicBool>,
     uninstall_watch_pending: Arc<AtomicBool>,
+    tray: Mutex<Option<TrayMenuHandles>>,
 }
 
 fn update_config_and_save<F, R>(state: &AppState, mutate: F) -> Result<R, String>
@@ -104,6 +119,7 @@ struct BootstrapPayload {
     active_widget: ActiveWidget,
     replace_taskbar: bool,
     autostart: bool,
+    language: Language,
 }
 
 fn enrich_icons(entries: &[AppEntry]) -> Vec<AppWithIcon> {
@@ -146,6 +162,7 @@ fn get_bootstrap(state: State<'_, AppState>) -> BootstrapPayload {
         active_widget: cfg.active_widget,
         replace_taskbar: cfg.replace_taskbar,
         autostart: cfg.autostart,
+        language: cfg.language,
     }
 }
 
@@ -470,6 +487,7 @@ fn set_dock_mode(
         cfg.dock_mode = parsed;
     })?;
     state.force_vis_check.store(true, Ordering::Release);
+    apply_tray_locale(&app);
     let _ = app.emit("dock://mode-updated", parsed);
     Ok(parsed)
 }
@@ -529,8 +547,26 @@ fn set_intercept_win_key(
     })?;
     let effective = enabled && !state.no_replace;
     win_key::set_enabled(effective);
+    apply_tray_locale(&app);
     let _ = app.emit("dock://win-key-updated", effective);
     Ok(effective)
+}
+
+#[tauri::command]
+fn set_language(
+    language: String,
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> Result<DockConfig, String> {
+    let parsed = Language::parse(&language)
+        .ok_or_else(|| format!("неизвестный язык: {language}"))?;
+    let updated = update_config_and_save(&state, |cfg| {
+        cfg.language = parsed;
+        cfg.clone()
+    })?;
+    apply_tray_locale(&app);
+    let _ = app.emit("dock://language-updated", parsed);
+    Ok(updated)
 }
 
 #[tauri::command]
@@ -880,36 +916,102 @@ fn start_background_pollers(app: AppHandle) {
     });
 }
 
+fn tray_mode_label(lang: Language, mode: DockMode) -> &'static str {
+    match (lang, mode) {
+        (Language::Ru, DockMode::Smart) => "Режим: Умный показ",
+        (Language::Ru, DockMode::Always) => "Режим: Всегда",
+        (Language::Ru, DockMode::Fullscreen) => "Режим: Полный экран",
+        (Language::Ru, DockMode::AutoHide) => "Режим: Автоскрытие",
+        (Language::En, DockMode::Smart) => "Mode: Smart",
+        (Language::En, DockMode::Always) => "Mode: Always",
+        (Language::En, DockMode::Fullscreen) => "Mode: Fullscreen",
+        (Language::En, DockMode::AutoHide) => "Mode: Auto-hide",
+    }
+}
+
+fn tray_win_key_label(lang: Language, enabled: bool) -> &'static str {
+    match (lang, enabled) {
+        (Language::Ru, true) => "Перехват Win: Вкл",
+        (Language::Ru, false) => "Перехват Win: Выкл",
+        (Language::En, true) => "Win key hook: On",
+        (Language::En, false) => "Win key hook: Off",
+    }
+}
+
+fn tray_tooltip(lang: Language) -> &'static str {
+    match lang {
+        Language::Ru => "dockdock v0.8.0 · Ctrl+Alt+Shift+Q — выход и возврат панели Windows",
+        Language::En => "dockdock v0.8.0 · Ctrl+Alt+Shift+Q — exit & restore taskbar",
+    }
+}
+
+fn tray_static_labels(lang: Language) -> (&'static str, &'static str, &'static str, &'static str) {
+    match lang {
+        Language::Ru => (
+            "Показать dockdock",
+            "Вернуть панель Windows",
+            "Обновить AI Usage",
+            "Выход и вернуть панель (Ctrl+Alt+Shift+Q)",
+        ),
+        Language::En => (
+            "Show dockdock",
+            "Restore Windows taskbar",
+            "Refresh AI Usage",
+            "Exit & restore taskbar (Ctrl+Alt+Shift+Q)",
+        ),
+    }
+}
+
+fn apply_tray_locale(app: &AppHandle) {
+    let state = app.state::<AppState>();
+    let (lang, mode, win_enabled) = {
+        let cfg = lock_unpoison(&state.config);
+        (cfg.language, cfg.dock_mode, cfg.intercept_win_key && !state.no_replace)
+    };
+    let handles = lock_unpoison(&state.tray).clone();
+    let Some(h) = handles else {
+        return;
+    };
+    let (show_t, restore_t, refresh_t, quit_t) = tray_static_labels(lang);
+    let _ = h.show.set_text(show_t);
+    let _ = h.mode.set_text(tray_mode_label(lang, mode));
+    let _ = h.win_key.set_text(tray_win_key_label(lang, win_enabled));
+    let _ = h.restore.set_text(restore_t);
+    let _ = h.refresh.set_text(refresh_t);
+    let _ = h.quit.set_text(quit_t);
+    let _ = h.tray_icon.set_tooltip(Some(tray_tooltip(lang)));
+}
+
 fn setup_tray_icon(app: &AppHandle) -> tauri::Result<()> {
-    let show_i = MenuItem::with_id(app, "show", "Показать dockdock", true, None::<&str>)?;
+    let state = app.state::<AppState>();
+    let (lang, mode, win_enabled) = {
+        let cfg = lock_unpoison(&state.config);
+        (cfg.language, cfg.dock_mode, cfg.intercept_win_key && !state.no_replace)
+    };
+    let (show_t, restore_t, refresh_t, quit_t) = tray_static_labels(lang);
+    let show_i = MenuItem::with_id(app, "show", show_t, true, None::<&str>)?;
     let mode_i = MenuItem::with_id(
         app,
         "toggle_mode",
-        "Режим: Умный показ / Всегда",
+        tray_mode_label(lang, mode),
         true,
         None::<&str>,
     )?;
     let win_key_i = MenuItem::with_id(
         app,
         "toggle_win_key",
-        "Перехват Win: Вкл/Выкл",
+        tray_win_key_label(lang, win_enabled),
         true,
         None::<&str>,
     )?;
-    let restore_i = MenuItem::with_id(app, "restore", "Вернуть панель Windows", true, None::<&str>)?;
-    let refresh_i = MenuItem::with_id(app, "refresh", "Обновить AI Usage", true, None::<&str>)?;
-    let quit_i = MenuItem::with_id(
-        app,
-        "quit",
-        "Выход и вернуть панель (Ctrl+Alt+Shift+Q)",
-        true,
-        None::<&str>,
-    )?;
+    let restore_i = MenuItem::with_id(app, "restore", restore_t, true, None::<&str>)?;
+    let refresh_i = MenuItem::with_id(app, "refresh", refresh_t, true, None::<&str>)?;
+    let quit_i = MenuItem::with_id(app, "quit", quit_t, true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&show_i, &mode_i, &win_key_i, &restore_i, &refresh_i, &quit_i])?;
 
     let mut builder = TrayIconBuilder::new()
         .menu(&menu)
-        .tooltip("dockdock v0.7.0 · Ctrl+Alt+Shift+Q — выход и возврат панели Windows")
+        .tooltip(tray_tooltip(lang))
         .on_menu_event(|app, event| match event.id.as_ref() {
             "show" => {
                 position_dock_window(app);
@@ -929,6 +1031,7 @@ fn setup_tray_icon(app: &AppHandle) -> tauri::Result<()> {
                     next
                 }) {
                     state.force_vis_check.store(true, Ordering::Release);
+                    apply_tray_locale(app);
                     let _ = app.emit("dock://mode-updated", next_mode);
                 }
             }
@@ -941,6 +1044,7 @@ fn setup_tray_icon(app: &AppHandle) -> tauri::Result<()> {
                 }) {
                     let effective = next_enabled && !state.no_replace;
                     win_key::set_enabled(effective);
+                    apply_tray_locale(app);
                     let _ = app.emit("dock://win-key-updated", effective);
                 }
             }
@@ -970,7 +1074,16 @@ fn setup_tray_icon(app: &AppHandle) -> tauri::Result<()> {
         builder = builder.icon(icon.clone());
     }
 
-    let _ = builder.build(app)?;
+    let tray_icon = builder.build(app)?;
+    *lock_unpoison(&state.tray) = Some(TrayMenuHandles {
+        show: show_i,
+        mode: mode_i,
+        win_key: win_key_i,
+        restore: restore_i,
+        refresh: refresh_i,
+        quit: quit_i,
+        tray_icon,
+    });
     Ok(())
 }
 
@@ -1013,6 +1126,7 @@ fn main() {
         no_replace,
         uninstall_watch_active: Arc::new(AtomicBool::new(false)),
         uninstall_watch_pending: Arc::new(AtomicBool::new(false)),
+        tray: Mutex::new(None),
     };
 
     let app = tauri::Builder::default()
@@ -1078,6 +1192,7 @@ fn main() {
             set_palette,
             set_theme,
             set_intercept_win_key,
+            set_language,
             set_active_widget,
             set_replace_taskbar,
             set_autostart,

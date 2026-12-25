@@ -1,6 +1,6 @@
 # DESIGN.md · dockdock (направление P1: Google Pixel / Material 3 Expressive)
 
-> **Статус:** **dockdock v0.7.0** (направление **P1: Google Pixel / Material 3 Expressive**). Внедрено в `ui/index.html` и `ui/styles.css` (единый владелец runtime-токенов); док — чистая матовая CSS-капсула; справа — **единый стек-виджет (карусель) `#widget-slot`** (`AI Usage` + `Система`, полное устранение перекрытий), в `#control-panel` добавлен миксер громкости по приложениям, настройки вынесены в отдельное окно `#settings-panel`.
+> **Статус:** **dockdock v0.8.0** (направление **P1: Google Pixel / Material 3 Expressive**). Внедрено в `ui/index.html` и `ui/styles.css` (единый владелец runtime-токенов); полная двуязычная локализация **`EN / RU`** (переключатель `data-lang="ru|en"` в `#settings-panel`, разметка `data-i18n`, `data-i18n-aria`, `data-i18n-title`, `data-i18n-placeholder`); единый стек-виджет `#widget-slot` (`328px` / `344px` 1:1 с листами), миксер громкости по приложениям и окно настроек `#settings-panel`.
 
 ---
 
@@ -247,7 +247,7 @@
 - **Размеры и состав:**
   - `#ctx-menu` (меню «Пуск» и приложений): ширина `248px`, заголовок приложения, `Открыть`, `Запуск от имени администратора`, `Расположение файла`, `Закрепить в доке`, `Закрепить вверху меню`, `Закрыть окно` (при наличии `hwnd`), разделитель, `Удалить…` (danger).
   - `#tray-ctx-menu` (компактное меню трея): ширина `212px`, заголовок окна, **ровно 3 пункта**: `Открыть`, `Расположение файла` (скрывается, если нет пути), разделитель, `Закрыть` (danger).
-  - `#dock-ctx-menu` (фон дока): ширина `236px`, `dockdock v0.7.0`, `Настройки dockdock…` (`open-settings`), `Размер: Крупный` / `Размер: Компакт`, `Показ: Всегда`, разделитель, `Обновить окна`, `Пересканировать приложения`, `Обновить AI Usage`, разделитель, `Выход и панель Windows` (danger).
+  - `#dock-ctx-menu` (фон дока): ширина `236px`, `dockdock v0.8.0`, `Настройки dockdock…` (`open-settings`), `Размер: Крупный` / `Размер: Компакт`, `Показ: Всегда`, разделитель, `Обновить окна`, `Пересканировать приложения`, `Обновить AI Usage`, разделитель, `Выход и панель Windows` (danger).
   - `#power-panel`: ширина `212px`, `Заблокировать`, `Сон`, `Перезагрузка`, `Выключение` (danger), разделитель, `Выход из dockdock` (danger).
 - **Пункты (`.ctx-item`):** min-height `36px`, `r: 12px`, `padding: 8px 12px`, `--on-surface`; hover `--surface-container-highest`; danger hover `--error-container` / `--on-error-container`; `:focus-visible` контур `--focus-ring`. Разделитель `.ctx-sep`: `1px`, `--outline`, `margin: 4px 8px`.
 
@@ -256,13 +256,13 @@
 - Сверху: плитка сети Quick Settings (`.ctrl-row`), разделитель `.ctrl-sep`, блок общей громкости (`Общая громкость`, `#ctrl-vol-slider`, `#ctrl-mute-btn`).
 - Снизу: разделитель `.ctrl-sep`, заголовок `Приложения` + счётчик `#ctrl-apps-count`, скроллируемый список `#ctrl-app-sessions` (`max-height: 236px`, `overflow-y: auto`, `scrollbar-width: thin`). Каждая строка `.ctrl-app-row` содержит `.ctrl-app-ico` (`20×20`, `r: 6px`), `.ctrl-app-name`, `.ctrl-app-mute`, `.ctrl-app-pct` (`tabular`) и тонкий `6px` `.ctrl-app-slider.ctrl-slider` (`.is-muted` приглушает цвет/непрозрачность). Заглушка `#ctrl-apps-empty`.
 
-### Окно настроек (`#settings-panel`, v0.7.0)
-- По центру над доком (`width: 520px` compact / `560px` glass, `max-height: min(620px, calc(100% - 116px))`, `overflow-y: auto`, `r: 28px`/`32px`, `z-index: 44`). Открывается по `#btn-start-settings` или из `#dock-ctx-menu`.
-- Шапка `Настройки` + бейдж `dockdock v0.7.0` + `#settings-close`.
+### Окно настроек (`#settings-panel`, v0.8.0)
+- По центру над доком (`width: 520px` compact / `560px` glass, `max-height: min(744px, calc(100% - 96px))`, `overflow-y: auto`, `scrollbar-gutter: stable`, `r: 28px`/`32px`, `z-index: 44`). Открывается по `#btn-start-settings` или из `#dock-ctx-menu`.
+- Шапка `Настройки` + бейдж `dockdock v0.8.0` + `#settings-close`.
 - 3 тональные секции (`.settings-section`, `--surface-container-high`, `r: 20px`):
-  - **Внешний вид:** 4 палитры `.pal-swatch-btn[data-palette]`, тема `.seg-btn[data-theme]`, размер `.seg-btn[data-size]`.
+  - **Внешний вид:** 4 палитры `.pal-swatch-btn[data-palette]`, тема `.seg-btn[data-theme]`, размер `.seg-btn[data-size]`, **язык** `.seg-btn[data-lang="ru|en"]` (`Русский` / `English`, `settings.language`).
   - **Поведение:** показ дока `.seg-btn[data-dock-mode]`, виджет по умолчанию `.seg-btn[data-active-widget]`, 3 M3 Expressive переключателя `.m3-switch` (`#set-replace-taskbar`, `#set-intercept-win`, `#set-autostart`).
-  - **Система и безопасность:** `#set-open-win-settings`, `#set-open-config-dir`, `#set-refresh-usage`, памятка `Ctrl + Alt + Shift + Q` и danger tonal кнопка `#set-quit`.
+  - **Система и безопасность:** `#set-open-win-settings`, `#set-open-config-dir`, `#set-refresh-usage`, однострочная памятка `Ctrl + Alt + Shift + Q` и danger tonal кнопка `#set-quit`.
 
 ### Календарь (`#calendar-panel`)
 - Ширина `284px`, `--surface-container`, `r: 26px`, `padding: 16px`, `--shadow-popup`.

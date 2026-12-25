@@ -41,6 +41,704 @@
   const THEME_TRANSITION_MS = 340;
   const VALID_PALETTES = new Set(['blue', 'sage', 'clay', 'iris']);
 
+  // ---------- I18N (EN / RU instant localization) ----------
+  const I18N = {
+    ru: {
+      'common.app': 'Приложение',
+      'common.window': 'Окно',
+      'common.process': 'Процесс',
+      'common.close': 'Закрыть',
+      'common.closeItem': 'Закрыть {name}',
+      'common.noData': 'Нет данных',
+      'common.off': 'Выкл',
+      'common.error': 'Ошибка',
+      'common.ok': 'ОК',
+      'common.gb': 'ГБ',
+      'common.mb': 'МБ',
+      'common.kbps': 'КБ/с',
+      'common.mbps': 'МБ/с',
+
+      'size.compact': 'Компакт',
+      'size.glass': 'Крупный',
+      'size.label': 'Размер: {label}',
+
+      'dockMode.smart': 'Умный',
+      'dockMode.fullscreen': 'Полный экран',
+      'dockMode.autohide': 'Авто',
+      'dockMode.always': 'Всегда',
+      'dockMode.ctx': 'Показ: {label}',
+      'dockMode.aria': 'Режим показа дока: {label}',
+      'dockMode.toast': 'Показ дока: {label}',
+
+      'widget.openUsage': 'Открыть сводку квот AI Usage',
+      'widget.openSys': 'Открыть системный монитор',
+
+      'drag.fav': 'В избранное',
+      'drag.dropToAdd': 'Отпустите, чтобы добавить',
+      'drag.addedFav': 'Добавлено в избранное: {name}',
+      'drag.shortcutCreated': 'Ярлык создан на рабочем столе: {name}',
+
+      'ctx.pinDock': 'Закрепить в доке',
+      'ctx.unpinDock': 'Открепить из дока',
+      'ctx.pinStart': 'Закрепить вверху меню',
+      'ctx.unpinStart': 'Убрать из верха меню',
+      'ctx.adminToast': 'Запуск от имени администратора: {name}',
+      'ctx.dockUpdated': 'Док обновлён: {name}',
+      'ctx.menuUpdated': 'Меню обновлено: {name}',
+      'ctx.uninstallerStarted': 'Деинсталлятор запущен',
+      'ctx.windowsRefreshed': 'Список окон обновлён',
+      'ctx.appsFound': 'Приложений найдено: {count}',
+      'ctx.closed': 'Закрыто: {name}',
+      'ctx.closeFailed': 'Не удалось закрыть',
+
+      'tray.empty': 'Нет активных окон',
+
+      'sys.threads': '{count} пот.',
+      'sys.processes': '{count} проц.',
+      'sys.uptime': 'Работает {value}',
+      'sys.diskFree': '{free} своб. из {total} ГБ',
+      'sys.topCpu': 'Топ по ЦП',
+      'sys.topRam': 'Топ по памяти',
+      'sys.offline': 'Нет сети',
+      'sys.uptimeDays': '{d} д {h} ч',
+      'sys.uptimeHrs': '{h} ч {m} мин',
+
+      'ctrl.connected': 'Подключено',
+      'ctrl.notConnected': 'Не подключено',
+      'ctrl.offline': 'Нет сети',
+      'ctrl.checking': 'Проверка…',
+      'ctrl.masterVolume': 'Общая громкость',
+      'ctrl.appsTitle': 'Приложения',
+      'ctrl.noAudio': 'Нет активных источников звука',
+      'ctrl.muteApp': 'Выключить звук: {name}',
+      'ctrl.unmuteApp': 'Включить звук: {name}',
+      'ctrl.volumeApp': 'Громкость: {name}',
+      'ctrl.muteFailed': 'Не удалось переключить звук',
+      'ctrl.systemSounds': 'Системные звуки',
+
+      'cal.weekdays': ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+
+      'usage.5h': '5ч',
+      'usage.5hReset': '5ч · сброс {time}',
+      'usage.weekly': 'Неделя',
+      'usage.weeklyReset': 'Неделя · сброс {time}',
+      'usage.g5': 'Gemini 5ч',
+      'usage.g5Reset': 'Gemini 5ч · {time}',
+      'usage.gw': 'Gemini нед',
+      'usage.gwReset': 'Gemini нед · {time}',
+      'usage.t5': 'Claude / GPT · 5ч',
+      'usage.t5Reset': 'Claude / GPT · 5ч · {time}',
+      'usage.tw': 'Claude / GPT · неделя',
+      'usage.twReset': 'Claude / GPT · нед · {time}',
+      'usage.updatedAt': 'Обновлено {time}',
+      'usage.updating': 'Обновление…',
+      'usage.refreshed': 'Квоты AI Usage обновлены',
+      'usage.refreshError': 'Ошибка обновления квот',
+      'usage.resetNow': 'сброс сейчас',
+      'usage.cdDays': '{d}д {h}ч',
+      'usage.cdHrs': '{h}ч {m}м',
+      'usage.cdMins': '{m}м',
+
+      'toast.settingFailed': 'Не удалось изменить настройку',
+      'toast.phoneNotFound': 'Приложение «Связь с телефоном» не найдено',
+      'toast.initError': 'Ошибка инициализации: {err}',
+      'toast.langSwitched': 'Язык: Русский',
+
+      // --- Static HTML keys (ui/index.html data-i18n*) ---
+      'cal.aria': 'Календарь',
+      'cal.next': 'Следующий месяц',
+      'cal.prev': 'Предыдущий месяц',
+      'cal.today': 'Сегодня',
+      'cal.todayAria': 'Перейти к сегодня',
+      'cal.wd0': 'Пн',
+      'cal.wd1': 'Вт',
+      'cal.wd2': 'Ср',
+      'cal.wd3': 'Чт',
+      'cal.wd4': 'Пт',
+      'cal.wd5': 'Сб',
+      'cal.wd6': 'Вс',
+
+      'ctrl.apps': 'Приложения',
+      'ctrl.appsEmpty': 'Нет активных источников звука',
+      'ctrl.aria': 'Центр управления',
+      'ctrl.masterVol': 'Общая громкость',
+      'ctrl.muteAria': 'Отключить или включить звук',
+      'ctrl.muteTitle': 'Звук вкл/выкл',
+      'ctrl.netChecking': 'Проверка…',
+      'ctrl.netOpen': 'Параметры',
+      'ctrl.netTitle': 'Сеть',
+
+      'ctx.admin': 'Запуск от имени администратора',
+      'ctx.closeWin': 'Закрыть окно',
+      'ctx.defaultTitle': 'Приложение',
+      'ctx.open': 'Открыть',
+      'ctx.reveal': 'Расположение файла',
+      'ctx.uninstall': 'Удалить…',
+
+      'dock.clock': 'Календарь и время',
+      'dock.ctrl': 'Сеть и громкость',
+      'dock.lang': 'Переключить язык ввода',
+      'dock.start': 'Пуск',
+      'dock.toolbarAria': 'Панель задач dockdock',
+      'dock.tray': 'Фоновые программы',
+
+      'dockCtx.modeAlways': 'Показ: Всегда',
+      'dockCtx.quit': 'Выход и панель Windows',
+      'dockCtx.refreshApps': 'Пересканировать приложения',
+      'dockCtx.refreshUsage': 'Обновить AI Usage',
+      'dockCtx.refreshWin': 'Обновить окна',
+      'dockCtx.settings': 'Настройки dockdock…',
+      'dockCtx.sizeLarge': 'Размер: Крупный',
+
+      'pal.blue': 'Сапфир',
+      'pal.blueAria': 'Палитра Сапфир',
+      'pal.clay': 'Терракота',
+      'pal.clayAria': 'Палитра Терракота',
+      'pal.iris': 'Лаванда',
+      'pal.irisAria': 'Палитра Лаванда',
+      'pal.sage': 'Шалфей',
+      'pal.sageAria': 'Палитра Шалфей',
+
+      'picker.aria': 'Окна приложения',
+      'picker.title': 'Окна',
+
+      'power.lock': 'Заблокировать',
+      'power.quit': 'Выход из dockdock',
+      'power.restart': 'Перезагрузка',
+      'power.shutdown': 'Выключение',
+      'power.sleep': 'Сон',
+      'power.title': 'Питание',
+
+      'settings.appearance': 'Внешний вид',
+      'settings.aria': 'Настройки dockdock',
+      'settings.autostart': 'Запускать вместе с Windows',
+      'settings.autostartDesc': 'Добавляет dockdock в автозагрузку текущего пользователя',
+      'settings.behavior': 'Поведение',
+      'settings.closeAria': 'Закрыть настройки',
+      'settings.closeTitle': 'Закрыть',
+      'settings.configDir': 'Папка конфига',
+      'settings.defaultWidget': 'Виджет по умолчанию',
+      'settings.dockMode': 'Режим показа дока',
+      'settings.hotkeyDesc': '— мгновенный выход и возврат стандартной панели Windows',
+      'settings.interceptWin': 'Открывать Пуск по клавише Win',
+      'settings.interceptWinDesc': 'Перехватывает одиночный и двойной Win, сочетания Win+E/R работают',
+      'settings.language': 'Язык',
+      'settings.languageAria': 'Язык интерфейса',
+      'settings.modeAlways': 'Всегда',
+      'settings.modeAutohide': 'Авто',
+      'settings.modeFullscreen': 'Полный',
+      'settings.modeSmart': 'Умный',
+      'settings.palette': 'Палитра',
+      'settings.paletteAria': 'Палитра Material You',
+      'settings.quit': 'Выход и вернуть панель Windows',
+      'settings.refreshUsage': 'Обновить AI Usage',
+      'settings.replaceTaskbar': 'Заменять панель задач Windows',
+      'settings.replaceTaskbarDesc': 'Скрывает стандартную панель и держит dockdock снизу',
+      'settings.size': 'Размер',
+      'settings.sizeAria': 'Размер панели',
+      'settings.sizeCompact': 'Компакт',
+      'settings.sizeLarge': 'Крупный',
+      'settings.system': 'Система и безопасность',
+      'settings.theme': 'Тема',
+      'settings.themeAria': 'Тема оформления',
+      'settings.themeDark': 'Тёмная',
+      'settings.themeLight': 'Светлая',
+      'settings.title': 'Настройки',
+      'settings.winSettings': 'Параметры Windows',
+
+      'start.allApps': 'Все приложения',
+      'start.aria': 'Меню Пуск',
+      'start.dropZone': 'В избранное',
+      'start.dropZoneAria': 'Зона добавления в избранное',
+      'start.empty': 'Ничего не найдено',
+      'start.exit': 'Выход',
+      'start.exitTitle': 'Выход из dockdock',
+      'start.phone': 'Телефон',
+      'start.phoneTitle': 'Связь с телефоном',
+      'start.pinned': 'Закреплённые',
+      'start.pinnedAria': 'Закреплённые приложения',
+      'start.powerAria': 'Меню питания',
+      'start.powerTitle': 'Питание',
+      'start.searchAria': 'Поиск приложения',
+      'start.searchClearAria': 'Очистить поиск',
+      'start.searchClearTitle': 'Очистить',
+      'start.searchPlaceholder': 'Поиск приложения…',
+      'start.settingsAria': 'Настройки dockdock',
+      'start.settingsTitle': 'Настройки dockdock',
+      'start.uptime': 'Работает',
+      'start.wifiAria': 'Параметры сети Wi-Fi',
+      'start.wifiTitle': 'Сеть / Wi-Fi',
+
+      'sys.aria': 'Системный монитор',
+      'sys.collapse': 'Свернуть',
+      'sys.collapseAria': 'Свернуть панель Система',
+      'sys.cpu': 'Процессор',
+      'sys.network': 'Сеть',
+      'sys.ram': 'Память',
+      'sys.refresh': 'Обновить',
+      'sys.refreshAria': 'Обновить данные системы',
+      'sys.sortCpuTitle': 'Показать топ по ЦП',
+      'sys.sortRamTitle': 'Показать топ по памяти',
+      'sys.taskmgr': 'Диспетчер задач',
+      'sys.taskmgrAria': 'Открыть Диспетчер задач Windows',
+      'sys.title': 'Система',
+      'sys.uptimePlaceholder': 'Работает —',
+
+      'tray.aria': 'Фоновые программы',
+      'tray.title': 'Фоновые программы',
+
+      'trayCtx.close': 'Закрыть',
+      'trayCtx.defaultTitle': 'Приложение',
+      'trayCtx.open': 'Открыть',
+      'trayCtx.reveal': 'Расположение файла',
+
+      'usage.aria': 'Подробные квоты AI Usage',
+      'usage.collapse': 'Свернуть',
+      'usage.collapseAria': 'Свернуть AI Usage',
+      'usage.gemini5h': 'Gemini 5ч',
+      'usage.geminiWeek': 'Gemini нед',
+      'usage.refresh': 'Обновить',
+      'usage.refreshAria': 'Обновить квоты AI Usage',
+      'usage.tp5h': 'Claude / GPT · 5ч',
+      'usage.tpWeek': 'Claude / GPT · неделя',
+      'usage.win5h': '5ч',
+      'usage.winWeek': 'Неделя',
+
+      'widget.dotSysAria': 'Системный монитор',
+      'widget.dotUsageAria': 'Квоты AI Usage',
+      'widget.dotsAria': 'Переключение виджетов',
+      'widget.toggleAria': 'Открыть виджет AI Usage и Система',
+    },
+    en: {
+      'common.app': 'App',
+      'common.window': 'Window',
+      'common.process': 'Process',
+      'common.close': 'Close',
+      'common.closeItem': 'Close {name}',
+      'common.noData': 'No data',
+      'common.off': 'Off',
+      'common.error': 'Error',
+      'common.ok': 'OK',
+      'common.gb': 'GB',
+      'common.mb': 'MB',
+      'common.kbps': 'KB/s',
+      'common.mbps': 'MB/s',
+
+      'size.compact': 'Compact',
+      'size.glass': 'Large',
+      'size.label': 'Size: {label}',
+
+      'dockMode.smart': 'Smart',
+      'dockMode.fullscreen': 'Fullscreen',
+      'dockMode.autohide': 'Auto-hide',
+      'dockMode.always': 'Always',
+      'dockMode.ctx': 'Show: {label}',
+      'dockMode.aria': 'Dock visibility mode: {label}',
+      'dockMode.toast': 'Dock mode: {label}',
+
+      'widget.openUsage': 'Open AI Usage quotas',
+      'widget.openSys': 'Open system monitor',
+
+      'drag.fav': 'Favorites',
+      'drag.dropToAdd': 'Drop to add',
+      'drag.addedFav': 'Added to favorites: {name}',
+      'drag.shortcutCreated': 'Desktop shortcut created: {name}',
+
+      'ctx.pinDock': 'Pin to dock',
+      'ctx.unpinDock': 'Unpin from dock',
+      'ctx.pinStart': 'Pin to top',
+      'ctx.unpinStart': 'Unpin from top',
+      'ctx.adminToast': 'Running as administrator: {name}',
+      'ctx.dockUpdated': 'Dock updated: {name}',
+      'ctx.menuUpdated': 'Menu updated: {name}',
+      'ctx.uninstallerStarted': 'Uninstaller launched',
+      'ctx.windowsRefreshed': 'Window list refreshed',
+      'ctx.appsFound': 'Apps found: {count}',
+      'ctx.closed': 'Closed: {name}',
+      'ctx.closeFailed': 'Could not close',
+
+      'tray.empty': 'No active windows',
+
+      'sys.threads': '{count} thr.',
+      'sys.processes': '{count} proc.',
+      'sys.uptime': 'Uptime {value}',
+      'sys.diskFree': '{free} free of {total} GB',
+      'sys.topCpu': 'Top by CPU',
+      'sys.topRam': 'Top by memory',
+      'sys.offline': 'Offline',
+      'sys.uptimeDays': '{d}d {h}h',
+      'sys.uptimeHrs': '{h}h {m}m',
+
+      'ctrl.connected': 'Connected',
+      'ctrl.notConnected': 'Not connected',
+      'ctrl.offline': 'Offline',
+      'ctrl.checking': 'Checking…',
+      'ctrl.masterVolume': 'Master volume',
+      'ctrl.appsTitle': 'Apps',
+      'ctrl.noAudio': 'No active audio sources',
+      'ctrl.muteApp': 'Mute {name}',
+      'ctrl.unmuteApp': 'Unmute {name}',
+      'ctrl.volumeApp': 'Volume for {name}',
+      'ctrl.muteFailed': 'Could not toggle mute',
+      'ctrl.systemSounds': 'System Sounds',
+
+      'cal.weekdays': ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+
+      'usage.5h': '5h',
+      'usage.5hReset': '5h · reset {time}',
+      'usage.weekly': 'Weekly',
+      'usage.weeklyReset': 'Weekly · reset {time}',
+      'usage.g5': 'Gemini 5h',
+      'usage.g5Reset': 'Gemini 5h · {time}',
+      'usage.gw': 'Gemini weekly',
+      'usage.gwReset': 'Gemini weekly · {time}',
+      'usage.t5': 'Claude / GPT · 5h',
+      'usage.t5Reset': 'Claude / GPT · 5h · {time}',
+      'usage.tw': 'Claude / GPT · weekly',
+      'usage.twReset': 'Claude / GPT · wk · {time}',
+      'usage.updatedAt': 'Updated {time}',
+      'usage.updating': 'Updating…',
+      'usage.refreshed': 'AI Usage quotas updated',
+      'usage.refreshError': 'Failed to refresh quotas',
+      'usage.resetNow': 'resetting now',
+      'usage.cdDays': '{d}d {h}h',
+      'usage.cdHrs': '{h}h {m}m',
+      'usage.cdMins': '{m}m',
+
+      'toast.settingFailed': 'Could not change setting',
+      'toast.phoneNotFound': 'Phone Link app not found',
+      'toast.initError': 'Initialization error: {err}',
+      'toast.langSwitched': 'Language: English',
+
+      // --- Static HTML keys (ui/index.html data-i18n*) ---
+      'cal.aria': 'Calendar',
+      'cal.next': 'Next month',
+      'cal.prev': 'Previous month',
+      'cal.today': 'Today',
+      'cal.todayAria': 'Jump to today',
+      'cal.wd0': 'Mo',
+      'cal.wd1': 'Tu',
+      'cal.wd2': 'We',
+      'cal.wd3': 'Th',
+      'cal.wd4': 'Fr',
+      'cal.wd5': 'Sa',
+      'cal.wd6': 'Su',
+
+      'ctrl.apps': 'Apps',
+      'ctrl.appsEmpty': 'No active audio sources',
+      'ctrl.aria': 'Control Center',
+      'ctrl.masterVol': 'Master volume',
+      'ctrl.muteAria': 'Mute or unmute',
+      'ctrl.muteTitle': 'Mute / Unmute',
+      'ctrl.netChecking': 'Checking…',
+      'ctrl.netOpen': 'Settings',
+      'ctrl.netTitle': 'Network',
+
+      'ctx.admin': 'Run as administrator',
+      'ctx.closeWin': 'Close window',
+      'ctx.defaultTitle': 'App',
+      'ctx.open': 'Open',
+      'ctx.reveal': 'Open file location',
+      'ctx.uninstall': 'Uninstall…',
+
+      'dock.clock': 'Calendar and time',
+      'dock.ctrl': 'Network and volume',
+      'dock.lang': 'Switch input language',
+      'dock.start': 'Start',
+      'dock.toolbarAria': 'dockdock taskbar',
+      'dock.tray': 'Background apps',
+
+      'dockCtx.modeAlways': 'Show: Always',
+      'dockCtx.quit': 'Quit & restore Windows taskbar',
+      'dockCtx.refreshApps': 'Rescan apps',
+      'dockCtx.refreshUsage': 'Refresh AI Usage',
+      'dockCtx.refreshWin': 'Refresh windows',
+      'dockCtx.settings': 'dockdock settings…',
+      'dockCtx.sizeLarge': 'Size: Large',
+
+      'pal.blue': 'Sapphire',
+      'pal.blueAria': 'Sapphire palette',
+      'pal.clay': 'Terracotta',
+      'pal.clayAria': 'Terracotta palette',
+      'pal.iris': 'Lavender',
+      'pal.irisAria': 'Lavender palette',
+      'pal.sage': 'Sage',
+      'pal.sageAria': 'Sage palette',
+
+      'picker.aria': 'App windows',
+      'picker.title': 'Windows',
+
+      'power.lock': 'Lock',
+      'power.quit': 'Quit dockdock',
+      'power.restart': 'Restart',
+      'power.shutdown': 'Shut down',
+      'power.sleep': 'Sleep',
+      'power.title': 'Power',
+
+      'settings.appearance': 'Appearance',
+      'settings.aria': 'dockdock settings',
+      'settings.autostart': 'Start with Windows',
+      'settings.autostartDesc': 'Adds dockdock to current user startup',
+      'settings.behavior': 'Behavior',
+      'settings.closeAria': 'Close settings',
+      'settings.closeTitle': 'Close',
+      'settings.configDir': 'Config folder',
+      'settings.defaultWidget': 'Default widget',
+      'settings.dockMode': 'Dock visibility mode',
+      'settings.hotkeyDesc': '— instant exit and restore Windows taskbar',
+      'settings.interceptWin': 'Open Start with Win key',
+      'settings.interceptWinDesc': 'Captures single and double Win tap; Win+E/R keep working',
+      'settings.language': 'Language',
+      'settings.languageAria': 'Interface language',
+      'settings.modeAlways': 'Always',
+      'settings.modeAutohide': 'Auto',
+      'settings.modeFullscreen': 'Full',
+      'settings.modeSmart': 'Smart',
+      'settings.palette': 'Palette',
+      'settings.paletteAria': 'Material You palette',
+      'settings.quit': 'Quit & restore Windows taskbar',
+      'settings.refreshUsage': 'Refresh AI Usage',
+      'settings.replaceTaskbar': 'Replace Windows taskbar',
+      'settings.replaceTaskbarDesc': 'Hides the standard taskbar and pins dockdock at the bottom',
+      'settings.size': 'Size',
+      'settings.sizeAria': 'Dock size',
+      'settings.sizeCompact': 'Compact',
+      'settings.sizeLarge': 'Large',
+      'settings.system': 'System and safety',
+      'settings.theme': 'Theme',
+      'settings.themeAria': 'Color theme',
+      'settings.themeDark': 'Dark',
+      'settings.themeLight': 'Light',
+      'settings.title': 'Settings',
+      'settings.winSettings': 'Windows Settings',
+
+      'start.allApps': 'All apps',
+      'start.aria': 'Start menu',
+      'start.dropZone': 'Favorites',
+      'start.dropZoneAria': 'Drop zone to add to favorites',
+      'start.empty': 'No results',
+      'start.exit': 'Quit',
+      'start.exitTitle': 'Quit dockdock',
+      'start.phone': 'Phone',
+      'start.phoneTitle': 'Phone Link',
+      'start.pinned': 'Pinned',
+      'start.pinnedAria': 'Pinned apps',
+      'start.powerAria': 'Power menu',
+      'start.powerTitle': 'Power',
+      'start.searchAria': 'Search apps',
+      'start.searchClearAria': 'Clear search',
+      'start.searchClearTitle': 'Clear',
+      'start.searchPlaceholder': 'Search apps…',
+      'start.settingsAria': 'dockdock settings',
+      'start.settingsTitle': 'dockdock settings',
+      'start.uptime': 'Uptime',
+      'start.wifiAria': 'Wi-Fi network settings',
+      'start.wifiTitle': 'Network / Wi-Fi',
+
+      'sys.aria': 'System monitor',
+      'sys.collapse': 'Collapse',
+      'sys.collapseAria': 'Collapse System panel',
+      'sys.cpu': 'Processor',
+      'sys.network': 'Network',
+      'sys.ram': 'Memory',
+      'sys.refresh': 'Refresh',
+      'sys.refreshAria': 'Refresh system stats',
+      'sys.sortCpuTitle': 'Show top by CPU',
+      'sys.sortRamTitle': 'Show top by memory',
+      'sys.taskmgr': 'Task Manager',
+      'sys.taskmgrAria': 'Open Windows Task Manager',
+      'sys.title': 'System',
+      'sys.uptimePlaceholder': 'Uptime —',
+
+      'tray.aria': 'Background apps',
+      'tray.title': 'Background apps',
+
+      'trayCtx.close': 'Close',
+      'trayCtx.defaultTitle': 'App',
+      'trayCtx.open': 'Open',
+      'trayCtx.reveal': 'Open file location',
+
+      'usage.aria': 'Detailed AI Usage quotas',
+      'usage.collapse': 'Collapse',
+      'usage.collapseAria': 'Collapse AI Usage',
+      'usage.gemini5h': 'Gemini 5h',
+      'usage.geminiWeek': 'Gemini wk',
+      'usage.refresh': 'Refresh',
+      'usage.refreshAria': 'Refresh AI Usage quotas',
+      'usage.tp5h': 'Claude / GPT · 5h',
+      'usage.tpWeek': 'Claude / GPT · weekly',
+      'usage.win5h': '5h',
+      'usage.winWeek': 'Weekly',
+
+      'widget.dotSysAria': 'System monitor',
+      'widget.dotUsageAria': 'AI Usage quotas',
+      'widget.dotsAria': 'Switch widgets',
+      'widget.toggleAria': 'Open AI Usage & System widget',
+    },
+  };
+
+  const FRIENDLY_NAMES_EN = {
+    'проводник': 'File Explorer',
+    'службы windows': 'Windows Services',
+    'терминал': 'Terminal',
+    'диспетчер задач': 'Task Manager',
+    'поиск': 'Search',
+    'пуск': 'Start',
+    'параметры': 'Settings',
+    'системные звуки': 'System Sounds',
+    'блокнот': 'Notepad',
+    'калькулятор': 'Calculator',
+    'панель управления': 'Control Panel',
+    'ножницы': 'Snipping Tool',
+    'фотографии': 'Photos',
+    'связь с телефоном': 'Phone Link',
+    'браузер': 'Browser',
+  };
+
+  let currentLang = 'ru';
+
+  function t(key, vars = null) {
+    const pack = I18N[currentLang] || I18N.ru;
+    let val = pack[key] !== undefined ? pack[key] : (I18N.ru[key] !== undefined ? I18N.ru[key] : key);
+    if (typeof val !== 'string' || !vars) return val;
+    return val.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+  }
+
+  function localizeProcessName(name) {
+    const raw = String(name || '').trim();
+    if (!raw) return t('common.process');
+    if (currentLang === 'en') {
+      const mapped = FRIENDLY_NAMES_EN[raw.toLowerCase()];
+      if (mapped) return mapped;
+    }
+    return raw;
+  }
+
+  function localizeAudioSessionName(s) {
+    if (!s) return t('common.app');
+    if (String(s.session_id) === 'sys:sounds') return t('ctrl.systemSounds');
+    return localizeProcessName(s.name || s.exe_name || t('common.app'));
+  }
+
+  function localizeBackendMsg(msg) {
+    const s = String(msg || '');
+    if (currentLang !== 'en' || !s) return s;
+    const exact = [
+      ['Нет прав для закрытия системного процесса', 'No permission to close a system process'],
+      ['Не удалось закрыть окно', 'Could not close the window'],
+      ['Не удалось закрыть процесс', 'Could not close the process'],
+      ['Деинсталлятор запущен', 'Uninstaller launched'],
+      ['Ярлык уже существует на рабочем столе', 'Shortcut already exists on the desktop'],
+      ['Автоупорядочивание', 'Auto-arrange'],
+    ];
+    for (const [ru, en] of exact) {
+      if (s === ru) return en;
+    }
+    if (/автоупорядоч/i.test(s)) {
+      return 'Shortcut created (Desktop auto-arrange is enabled)';
+    }
+    if (/^Ярлык создан на рабочем столе:/i.test(s)) {
+      return s.replace(/^Ярлык создан на рабочем столе:/i, 'Desktop shortcut created:');
+    }
+    if (/уже существует/i.test(s)) {
+      return 'Shortcut already exists on the desktop';
+    }
+    if (/нет прав/i.test(s)) {
+      return 'Permission denied (system process)';
+    }
+    if (/не удалось открыть папку/i.test(s)) {
+      return 'Could not open folder';
+    }
+    if (/не найден/i.test(s)) {
+      return 'Item not found';
+    }
+    return s;
+  }
+
+  function getDockModeLabel(mode) {
+    return t(`dockMode.${VALID_DOCK_MODES.has(mode) ? mode : 'smart'}`);
+  }
+
+  function applyStaticI18n() {
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (!key) return;
+      const val = t(key);
+      if (typeof val === 'string' && val !== key) el.textContent = val;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (!key) return;
+      const val = t(key);
+      if (typeof val === 'string' && val !== key) el.setAttribute('aria-label', val);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (!key) return;
+      const val = t(key);
+      if (typeof val === 'string' && val !== key) el.setAttribute('title', val);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (!key) return;
+      const val = t(key);
+      if (typeof val === 'string' && val !== key) el.setAttribute('placeholder', val);
+    });
+  }
+
+  function applyLanguage(lang, { persist = false } = {}) {
+    const next = lang === 'en' ? 'en' : 'ru';
+    const changed = next !== currentLang;
+    currentLang = next;
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll('.seg-btn[data-lang]').forEach((btn) => {
+      const isSel = btn.getAttribute('data-lang') === currentLang;
+      btn.classList.toggle('active', isSel);
+      btn.setAttribute('aria-pressed', String(isSel));
+    });
+
+    applyStaticI18n();
+    applySizeMode(sizeMode);
+    applyDockMode(dockMode);
+    applyActiveWidget(activeWidget, false);
+    updateClock();
+    renderCalendar(0);
+    renderSystem();
+    if (sysDetailState) {
+      renderSystemDetail(sysDetailState, false);
+    } else {
+      if (sysCpuCores) sysCpuCores.textContent = t('sys.threads', { count: '—' });
+      if (sysRamGb) sysRamGb.textContent = `— / — ${t('common.gb')}`;
+      if (sysDiskSub) sysDiskSub.textContent = t('sys.diskFree', { free: '—', total: '—' });
+      if (sysNetRx) sysNetRx.textContent = `0 ${t('common.kbps')}`;
+      if (sysNetTx) sysNetTx.textContent = `0 ${t('common.kbps')}`;
+    }
+    setSysSortMode(sysSortMode);
+    if (usageState) {
+      renderUsage(usageState);
+    } else {
+      updateUsageCountdowns();
+      const updEl = document.getElementById('usage-updated');
+      if (updEl) updEl.textContent = t('usage.updating');
+    }
+    renderControlPanel();
+    if (ctrlAppsList) renderAudioSessions();
+    if (startDropZoneLbl) startDropZoneLbl.textContent = t('drag.fav');
+    if (ctxTarget) {
+      const isPinnedDock = pinnedDock.some((e) => e.path.toLowerCase() === (ctxTarget.entry?.path || '').toLowerCase());
+      const isPinnedStart = pinnedStart.some((e) => e.path.toLowerCase() === (ctxTarget.entry?.path || '').toLowerCase());
+      ctxPinDock.textContent = t(isPinnedDock ? 'ctx.unpinDock' : 'ctx.pinDock');
+      ctxPinStart.textContent = t(isPinnedStart ? 'ctx.unpinStart' : 'ctx.pinStart');
+    }
+    if (activePopup === 'tray') renderTray(false);
+
+    if (persist && changed) {
+      invoke?.('set_language', { language: currentLang }).catch(() => {});
+      showToast(t('toast.langSwitched'));
+    }
+  }
+
   // ---------- DOM REFS ----------
   const stage = document.getElementById('stage');
   const toastEl = document.getElementById('toast');
@@ -179,12 +877,6 @@
 
   // ---------- STATE ----------
   const DOCK_MODES = ['smart', 'fullscreen', 'autohide', 'always'];
-  const DOCK_MODE_LABELS = {
-    smart: 'Умный',
-    fullscreen: 'Полный экран',
-    autohide: 'Авто',
-    always: 'Всегда',
-  };
   const VALID_DOCK_MODES = new Set(DOCK_MODES);
   const ruCollator = new Intl.Collator('ru-RU', { sensitivity: 'base', numeric: true });
 
@@ -241,7 +933,7 @@
     ram_percent: 0,
     uptime_seconds: 0,
     lang_code: 'ru',
-    lang_label: 'РУ',
+    lang_label: '',
     volume_percent: 50,
     muted: false,
     net_type: 'wifi',
@@ -320,13 +1012,14 @@
     sizeMode = mode === 'glass' ? 'glass' : 'compact';
     document.body.classList.toggle('size-glass', sizeMode === 'glass');
     if (sizeToggleLbl) {
-      sizeToggleLbl.textContent = sizeMode === 'glass' ? 'Крупный' : 'Компакт';
+      sizeToggleLbl.textContent = t(sizeMode === 'glass' ? 'size.glass' : 'size.compact');
     }
     if (btnSizeToggle) {
       btnSizeToggle.setAttribute('aria-pressed', String(sizeMode === 'glass'));
     }
     if (dockCtxSize) {
-      dockCtxSize.textContent = sizeMode === 'glass' ? 'Размер: Компакт' : 'Размер: Крупный';
+      const nextLbl = t(sizeMode === 'glass' ? 'size.compact' : 'size.glass');
+      dockCtxSize.textContent = t('size.label', { label: nextLbl });
     }
     document.querySelectorAll('.seg-btn[data-size]').forEach((btn) => {
       const isSel = btn.getAttribute('data-size') === sizeMode;
@@ -343,7 +1036,7 @@
     try {
       await invoke?.('set_size_mode', { mode: normalized });
     } catch (_) {}
-    showToast(normalized === 'glass' ? 'Размер: Крупный' : 'Размер: Компакт');
+    showToast(t('size.label', { label: t(normalized === 'glass' ? 'size.glass' : 'size.compact') }));
   }
 
   async function toggleSizeMode() {
@@ -353,10 +1046,10 @@
 
   function applyDockMode(mode) {
     dockMode = VALID_DOCK_MODES.has(mode) ? mode : 'smart';
-    const label = DOCK_MODE_LABELS[dockMode];
+    const label = getDockModeLabel(dockMode);
     if (dockModeLbl) dockModeLbl.textContent = label;
-    if (dockCtxMode) dockCtxMode.textContent = `Показ: ${label}`;
-    if (btnDockMode) btnDockMode.setAttribute('aria-label', `Режим показа дока: ${label}`);
+    if (dockCtxMode) dockCtxMode.textContent = t('dockMode.ctx', { label });
+    if (btnDockMode) btnDockMode.setAttribute('aria-label', t('dockMode.aria', { label }));
     document.querySelectorAll('.seg-btn[data-dock-mode]').forEach((btn) => {
       const isSel = btn.getAttribute('data-dock-mode') === dockMode;
       btn.classList.toggle('active', isSel);
@@ -372,7 +1065,7 @@
       const saved = await invoke?.('set_dock_mode', { mode: next });
       if (saved && VALID_DOCK_MODES.has(saved)) applyDockMode(saved);
     } catch (_) {}
-    showToast(`Показ дока: ${DOCK_MODE_LABELS[dockMode]}`);
+    showToast(t('dockMode.toast', { label: getDockModeLabel(dockMode) }));
   }
 
   async function cycleDockMode() {
@@ -393,12 +1086,11 @@
     widgetDotSys?.setAttribute('aria-pressed', String(activeWidget === 'sys'));
 
     if (widgetBarToggle) {
+      const ariaTxt = t(activeWidget === 'usage' ? 'widget.openUsage' : 'widget.openSys');
       widgetBarToggle.dataset.activeWidget = activeWidget;
       widgetBarToggle.setAttribute('aria-controls', activeWidget === 'usage' ? 'usage-sheet' : 'sys-sheet');
-      widgetBarToggle.setAttribute(
-        'aria-label',
-        activeWidget === 'usage' ? 'Открыть сводку квот AI Usage' : 'Открыть системный монитор'
-      );
+      widgetBarToggle.setAttribute('aria-label', ariaTxt);
+      widgetBarToggle.setAttribute('title', ariaTxt);
       widgetBarToggle.setAttribute('aria-expanded', String(activePopup === activeWidget));
     }
 
@@ -444,7 +1136,7 @@
         onSuccess?.(effective);
       } catch (err) {
         applySwitchState(el, prev);
-        showToast(String(err) || 'Не удалось изменить настройку');
+        showToast(String(err) || t('toast.settingFailed'));
       }
     });
   }
@@ -1034,7 +1726,7 @@
   const TOAST_DURATION_MS = 2200;
   function showToast(msg) {
     if (!toastEl) return;
-    toastEl.textContent = msg;
+    toastEl.textContent = localizeBackendMsg(msg);
     toastEl.style.setProperty('--toast-dur', `${TOAST_DURATION_MS}ms`);
     // Restart ::after progress bar cleanly if a toast replaces an active one
     if (!toastEl.classList.contains('hidden')) {
@@ -1452,7 +2144,7 @@
     row.className = 'tray-row' + (animate && !reducedMotion.matches ? ' row-reveal' : '');
     row.setAttribute('role', 'button');
     row.setAttribute('tabindex', '0');
-    row.setAttribute('aria-label', w.title || w.app_name || 'Окно');
+    row.setAttribute('aria-label', w.title || w.app_name || t('common.window'));
     if (animate && !reducedMotion.matches) {
       row.style.animationDelay = `${30 + Math.min(idx * 22, 220)}ms`;
     }
@@ -1482,8 +2174,8 @@
     const closeBtn = document.createElement('button');
     closeBtn.className = 'tray-close-btn';
     closeBtn.type = 'button';
-    closeBtn.title = 'Закрыть';
-    closeBtn.setAttribute('aria-label', `Закрыть ${w.app_name || w.title || 'окно'}`);
+    closeBtn.title = t('common.close');
+    closeBtn.setAttribute('aria-label', t('common.closeItem', { name: w.app_name || w.title || t('common.window') }));
     closeBtn.textContent = '×';
     closeBtn.addEventListener('click', onClose);
 
@@ -1618,7 +2310,7 @@
     dragGhost?.classList.toggle('is-fav', overFav);
 
     if (startDropZoneLbl) {
-      startDropZoneLbl.textContent = overFav ? 'Отпустите, чтобы добавить' : 'В избранное';
+      startDropZoneLbl.textContent = t(overFav ? 'drag.dropToAdd' : 'drag.fav');
     }
   }
 
@@ -1792,7 +2484,7 @@
     btnStartPower?.setAttribute('aria-expanded', 'false');
 
     trayCtxTarget = winObj;
-    trayCtxTitle.textContent = winObj.app_name || winObj.title || 'Приложение';
+    trayCtxTitle.textContent = winObj.app_name || winObj.title || t('common.app');
     const revealBtn = document.getElementById('tray-ctx-reveal');
     if (revealBtn) revealBtn.classList.toggle('hidden', !winObj.exe_path);
 
@@ -1846,10 +2538,10 @@
           }
           renderTray(false);
           renderDock();
-          showToast(`Закрыто: ${winObj.app_name || winObj.title}`);
+          showToast(t('ctx.closed', { name: winObj.app_name || winObj.title }));
           setTimeout(refreshWindows, 220);
         } catch (err) {
-          showToast(String(err) || 'Не удалось закрыть');
+          showToast(String(err) || t('ctx.closeFailed'));
         }
       }
       syncHitRects();
@@ -1869,8 +2561,8 @@
     const isPinnedDock = pinnedDock.some((e) => e.path.toLowerCase() === (entry.path || '').toLowerCase());
     const isPinnedStart = pinnedStart.some((e) => e.path.toLowerCase() === (entry.path || '').toLowerCase());
 
-    ctxPinDock.textContent = isPinnedDock ? 'Открепить из дока' : 'Закрепить в доке';
-    ctxPinStart.textContent = isPinnedStart ? 'Убрать из верха меню' : 'Закрепить вверху меню';
+    ctxPinDock.textContent = t(isPinnedDock ? 'ctx.unpinDock' : 'ctx.pinDock');
+    ctxPinStart.textContent = t(isPinnedStart ? 'ctx.unpinStart' : 'ctx.pinStart');
     ctxPinDock.classList.toggle('hidden', !entry.path);
     ctxPinStart.classList.toggle('hidden', !entry.path);
     ctxCloseWin.classList.toggle('hidden', !hwnd);
@@ -1907,18 +2599,18 @@
           setMode(null);
         } else if (action === 'admin') {
           await invoke('launch_app_cmd', { path: entry.path, asAdmin: true });
-          showToast(`Запуск от имени администратора: ${entry.name}`);
+          showToast(t('ctx.adminToast', { name: entry.name }));
           setMode(null);
         } else if (action === 'reveal') {
           await invoke('reveal_app_cmd', { path: entry.path || '', target: entry.target || '' });
         } else if (action === 'pin-dock') {
           pinnedDock = await invoke('toggle_pin_dock', { entry });
           renderDock();
-          showToast(`Док обновлён: ${entry.name}`);
+          showToast(t('ctx.dockUpdated', { name: entry.name }));
         } else if (action === 'pin-start') {
           pinnedStart = await invoke('toggle_pin_start', { entry });
           if (activePopup === 'start') renderStart(appSearch.value);
-          showToast(`Меню обновлено: ${entry.name}`);
+          showToast(t('ctx.menuUpdated', { name: entry.name }));
         } else if (action === 'close-win' && hwnd) {
           await invoke('close_window_cmd', { hwnd });
           setTimeout(refreshWindows, 140);
@@ -1928,7 +2620,7 @@
             path: entry.path || '',
             target: entry.target || '',
           });
-          showToast(res?.message || 'Деинсталлятор запущен');
+          showToast(res?.message || t('ctx.uninstallerStarted'));
           setMode(null);
         }
       } catch (err) {
@@ -1979,11 +2671,11 @@
       if (!invoke) return;
       if (action === 'refresh-win') {
         await refreshWindows();
-        showToast('Список окон обновлён');
+        showToast(t('ctx.windowsRefreshed'));
       } else if (action === 'refresh-apps') {
         installedApps = await invoke('refresh_installed_apps');
         if (activePopup === 'start') renderStart(appSearch.value);
-        showToast(`Приложений найдено: ${installedApps.length}`);
+        showToast(t('ctx.appsFound', { count: installedApps.length }));
       } else if (action === 'refresh-usage') {
         doUsageRefresh();
       } else if (action === 'quit') {
@@ -2001,7 +2693,7 @@
     if (items.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'tray-empty';
-      empty.textContent = 'Нет активных окон';
+      empty.textContent = t('tray.empty');
       trayList.appendChild(empty);
       syncHitRects();
       return;
@@ -2040,10 +2732,10 @@
             }
             renderTray(false);
             renderDock();
-            showToast(`Закрыто: ${w.app_name || w.title}`);
+            showToast(t('ctx.closed', { name: w.app_name || w.title }));
             setTimeout(refreshWindows, 220);
           } catch (err) {
-            showToast(String(err) || 'Не удалось закрыть');
+            showToast(String(err) || t('ctx.closeFailed'));
           }
         },
         (e) => {
@@ -2065,8 +2757,8 @@
     const days = Math.floor(s / 86400);
     const hrs = Math.floor((s % 86400) / 3600);
     const mins = Math.floor((s % 3600) / 60);
-    if (days > 0) return `${days} д ${hrs} ч`;
-    return `${hrs} ч ${mins} мин`;
+    if (days > 0) return t('sys.uptimeDays', { d: days, h: hrs });
+    return t('sys.uptimeHrs', { h: hrs, m: mins });
   }
 
   function syncVolumeSliderVar(val) {
@@ -2124,9 +2816,9 @@
 
   function fmtRate(kbps) {
     const v = Math.max(0, Number(kbps) || 0);
-    if (v >= 1024) return `${(v / 1024).toFixed(1)} МБ/с`;
-    if (v >= 10 || v === 0) return `${Math.round(v)} КБ/с`;
-    return `${v.toFixed(1)} КБ/с`;
+    if (v >= 1024) return `${(v / 1024).toFixed(1)} ${t('common.mbps')}`;
+    if (v >= 10 || v === 0) return `${Math.round(v)} ${t('common.kbps')}`;
+    return `${v.toFixed(1)} ${t('common.kbps')}`;
   }
 
   function applySysBar(barId, trackId, pctVal, seriesCls, warnAt, errAt, isMini) {
@@ -2172,7 +2864,7 @@
     const cpu = Math.max(0, Math.min(100, Math.round(Number(systemState.cpu_percent) || 0)));
     const ram = Math.max(0, Math.min(100, Math.round(Number(systemState.ram_percent) || 0)));
 
-    dockLangBtn.textContent = systemState.lang_label || 'РУ';
+    dockLangBtn.textContent = systemState.lang_label || (currentLang === 'en' ? 'EN' : 'RU');
     statCpu.textContent = `${cpu}%`;
     statRam.textContent = `${ram}%`;
     statUptime.textContent = formatUptime(systemState.uptime_seconds);
@@ -2223,7 +2915,7 @@
     sysCardRam?.classList.toggle('is-selected', sysSortMode === 'ram');
     sysCardRam?.setAttribute('aria-pressed', String(sysSortMode === 'ram'));
     if (sysTopTitle) {
-      sysTopTitle.textContent = sysSortMode === 'cpu' ? 'Топ по ЦП' : 'Топ по памяти';
+      sysTopTitle.textContent = t(sysSortMode === 'cpu' ? 'sys.topCpu' : 'sys.topRam');
     }
     if (sysDetailState) {
       renderSysTopProcs(sysDetailState, changed);
@@ -2240,7 +2932,7 @@
     if (procs.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'sys-mini-sub';
-      empty.textContent = 'Нет данных';
+      empty.textContent = t('common.noData');
       sysTopProcs.appendChild(empty);
       return;
     }
@@ -2255,11 +2947,11 @@
         const row = document.createElement('div');
         row.className = 'sys-proc-row is-cpu';
         row.style.setProperty('--p', ratio.toFixed(4));
-        row.title = `${ramMb} МБ`;
+        row.title = `${ramMb} ${t('common.mb')}`;
 
         const nameSpan = document.createElement('span');
         nameSpan.className = 'sys-proc-name';
-        nameSpan.textContent = p.name || 'Процесс';
+        nameSpan.textContent = localizeProcessName(p.name);
 
         const valSpan = document.createElement('span');
         valSpan.className = 'sys-proc-mem tabular';
@@ -2274,18 +2966,21 @@
       procs.forEach((p) => {
         const ramMb = Number(p.ram_mb) || 0;
         const ratio = Math.max(0.03, Math.min(1, ramMb / maxRam));
+        const localizedName = localizeProcessName(p.name);
         const row = document.createElement('div');
         row.className = 'sys-proc-row';
         row.style.setProperty('--p', ratio.toFixed(4));
-        row.title = p.name || '';
+        row.title = localizedName;
 
         const nameSpan = document.createElement('span');
         nameSpan.className = 'sys-proc-name';
-        nameSpan.textContent = p.name || 'Процесс';
+        nameSpan.textContent = localizedName;
 
         const memSpan = document.createElement('span');
         memSpan.className = 'sys-proc-mem tabular';
-        memSpan.textContent = ramMb >= 1024 ? `${(ramMb / 1024).toFixed(2)} ГБ` : `${Math.round(ramMb)} МБ`;
+        memSpan.textContent = ramMb >= 1024
+          ? `${(ramMb / 1024).toFixed(2)} ${t('common.gb')}`
+          : `${Math.round(ramMb)} ${t('common.mb')}`;
 
         row.appendChild(nameSpan);
         row.appendChild(memSpan);
@@ -2317,7 +3012,7 @@
       pushHistory(ramHistory, ram);
     }
 
-    if (sysCpuCores) sysCpuCores.textContent = `${d.cpu_cores ?? '—'} пот.`;
+    if (sysCpuCores) sysCpuCores.textContent = t('sys.threads', { count: d.cpu_cores ?? '—' });
     const cInfo = applySysBar('sys-cpu-bar', 'sys-cpu-track', cpu, 'series-cdx', 75, 90, false);
     if (sysCpuPct) {
       sysCpuPct.className = ['pct', 'series-cdx', cInfo.toneCls, 'tabular'].filter(Boolean).join(' ');
@@ -2327,7 +3022,7 @@
 
     const usedGb = ((Number(d.ram_used_mb) || 0) / 1024).toFixed(1);
     const totalGb = ((Number(d.ram_total_mb) || 0) / 1024).toFixed(1);
-    if (sysRamGb) sysRamGb.textContent = `${usedGb} / ${totalGb} ГБ`;
+    if (sysRamGb) sysRamGb.textContent = `${usedGb} / ${totalGb} ${t('common.gb')}`;
     const rInfo = applySysBar('sys-ram-bar', 'sys-ram-track', ram, 'series-agy', 80, 92, false);
     if (sysRamPct) {
       sysRamPct.className = ['pct', 'series-agy', rInfo.toneCls, 'tabular'].filter(Boolean).join(' ');
@@ -2344,19 +3039,19 @@
     if (sysDiskSub) {
       const freeGb = (Number(d.disk_free_gb) || 0).toFixed(0);
       const diskTot = (Number(d.disk_total_gb) || 0).toFixed(0);
-      sysDiskSub.textContent = `${freeGb} своб. из ${diskTot} ГБ`;
+      sysDiskSub.textContent = t('sys.diskFree', { free: freeGb, total: diskTot });
     }
 
     if (sysNetType) {
-      sysNetType.textContent = d.net_type === 'ethernet' ? 'Ethernet' : d.net_type === 'offline' ? 'Нет сети' : 'Wi-Fi';
+      sysNetType.textContent = d.net_type === 'ethernet' ? 'Ethernet' : d.net_type === 'offline' ? t('sys.offline') : 'Wi-Fi';
     }
     if (sysNetRx) sysNetRx.textContent = fmtRate(d.net_rx_kbps);
     if (sysNetTx) sysNetTx.textContent = fmtRate(d.net_tx_kbps);
 
-    if (sysProcCount) sysProcCount.textContent = `${d.process_count ?? 0} проц.`;
+    if (sysProcCount) sysProcCount.textContent = t('sys.processes', { count: d.process_count ?? 0 });
     renderSysTopProcs(d, false);
 
-    if (sysUptime) sysUptime.textContent = `Работает ${formatUptime(d.uptime_seconds)}`;
+    if (sysUptime) sysUptime.textContent = t('sys.uptime', { value: formatUptime(d.uptime_seconds) });
   }
 
   async function refreshSystemDetail(manual = false) {
@@ -2426,9 +3121,17 @@
     if (muteBtn) {
       muteBtn.innerHTML = volSvgFor(isMuted, pct);
       muteBtn.setAttribute('aria-pressed', String(isMuted));
+      const dispName = localizeAudioSessionName(s);
+      muteBtn.setAttribute('aria-label', t(isMuted ? 'ctrl.unmuteApp' : 'ctrl.muteApp', { name: dispName }));
+    }
+    const nameEl = row.querySelector('.ctrl-app-name');
+    if (nameEl) {
+      const dispName = localizeAudioSessionName(s);
+      nameEl.textContent = dispName;
+      nameEl.title = dispName;
     }
     const pctEl = row.querySelector('.ctrl-app-pct');
-    if (pctEl) pctEl.textContent = isMuted ? 'Выкл' : `${pct}%`;
+    if (pctEl) pctEl.textContent = isMuted ? t('common.off') : `${pct}%`;
 
     const slider = row.querySelector('.ctrl-app-slider');
     if (slider && draggingSessionId !== s.session_id) {
@@ -2442,6 +3145,7 @@
     const isMuted = Boolean(s.muted);
     const pct = Math.max(0, Math.min(100, Math.round(Number(s.volume_percent) || 0)));
     const sliderVal = isMuted ? 0 : pct;
+    const dispName = localizeAudioSessionName(s);
 
     const row = document.createElement('div');
     row.className = 'ctrl-app-row' + (isMuted ? ' is-muted' : '') + (s.is_active ? ' is-active' : '');
@@ -2458,24 +3162,24 @@
       img.alt = '';
       icoWrap.appendChild(img);
     } else {
-      icoWrap.textContent = (s.name || s.exe_name || '?').trim().slice(0, 1).toUpperCase();
+      icoWrap.textContent = dispName.trim().slice(0, 1).toUpperCase();
     }
 
     const nameEl = document.createElement('span');
     nameEl.className = 'ctrl-app-name';
-    nameEl.textContent = s.name || s.exe_name || 'Приложение';
-    nameEl.title = nameEl.textContent;
+    nameEl.textContent = dispName;
+    nameEl.title = dispName;
 
     const muteBtn = document.createElement('button');
     muteBtn.className = 'ctrl-app-mute';
     muteBtn.type = 'button';
-    muteBtn.setAttribute('aria-label', `Звук для ${nameEl.textContent}`);
+    muteBtn.setAttribute('aria-label', t(isMuted ? 'ctrl.unmuteApp' : 'ctrl.muteApp', { name: dispName }));
     muteBtn.setAttribute('aria-pressed', String(isMuted));
     muteBtn.innerHTML = volSvgFor(isMuted, pct);
 
     const pctEl = document.createElement('span');
     pctEl.className = 'ctrl-app-pct tabular';
-    pctEl.textContent = isMuted ? 'Выкл' : `${pct}%`;
+    pctEl.textContent = isMuted ? t('common.off') : `${pct}%`;
 
     top.appendChild(icoWrap);
     top.appendChild(nameEl);
@@ -2489,7 +3193,7 @@
     slider.max = '100';
     slider.value = String(sliderVal);
     slider.style.setProperty('--vol-pct', `${sliderVal}%`);
-    slider.setAttribute('aria-label', `Громкость ${nameEl.textContent}`);
+    slider.setAttribute('aria-label', t('ctrl.volumeApp', { name: dispName }));
 
     const startDrag = () => {
       draggingSessionId = sid;
@@ -2504,9 +3208,10 @@
       s.muted = val === 0;
       row.classList.toggle('is-muted', val === 0);
       slider.style.setProperty('--vol-pct', `${val}%`);
-      pctEl.textContent = val === 0 ? 'Выкл' : `${val}%`;
+      pctEl.textContent = val === 0 ? t('common.off') : `${val}%`;
       muteBtn.innerHTML = volSvgFor(val === 0, val);
       muteBtn.setAttribute('aria-pressed', String(val === 0));
+      muteBtn.setAttribute('aria-label', t(val === 0 ? 'ctrl.unmuteApp' : 'ctrl.muteApp', { name: localizeAudioSessionName(s) }));
       sendSessionVolumeThrottled(sid, val, false);
     });
 
@@ -2522,7 +3227,7 @@
         s.muted = typeof res === 'boolean' ? res : !s.muted;
         patchAudioRow(row, s);
       } catch (err) {
-        showToast(String(err) || 'Не удалось переключить звук');
+        showToast(String(err) || t('ctrl.muteFailed'));
       }
     });
 
@@ -2587,17 +3292,17 @@
       ctrlNetIcon.className = 'ctrl-badge';
       ctrlNetIcon.innerHTML = SVG_ETH;
       ctrlNetTitle.textContent = 'Ethernet';
-      ctrlNetSub.textContent = 'Подключено';
+      ctrlNetSub.textContent = t('ctrl.connected');
     } else if (isOffline) {
       ctrlNetIcon.className = 'ctrl-badge offline';
       ctrlNetIcon.innerHTML = SVG_OFFLINE;
-      ctrlNetTitle.textContent = 'Нет сети';
-      ctrlNetSub.textContent = 'Не подключено';
+      ctrlNetTitle.textContent = t('ctrl.offline');
+      ctrlNetSub.textContent = t('ctrl.notConnected');
     } else {
       ctrlNetIcon.className = 'ctrl-badge';
       ctrlNetIcon.innerHTML = SVG_WIFI;
       ctrlNetTitle.textContent = 'Wi-Fi';
-      ctrlNetSub.textContent = 'Подключено';
+      ctrlNetSub.textContent = t('ctrl.connected');
     }
 
     const isMuted = Boolean(systemState.muted);
@@ -2610,7 +3315,8 @@
       ctrlVolSlider.value = String(volVal);
       syncVolumeSliderVar(volVal);
     }
-    ctrlVolVal.textContent = isMuted ? 'Выкл' : `${systemState.volume_percent}%`;
+    ctrlVolVal.textContent = isMuted ? t('common.off') : `${systemState.volume_percent}%`;
+    if (ctrlAppsEmpty) ctrlAppsEmpty.textContent = t('ctrl.noAudio');
   }
 
   function updateClock() {
@@ -2618,10 +3324,15 @@
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
     trayTime.textContent = `${hh}:${mm}`;
-    const wd = now.toLocaleDateString('ru-RU', { weekday: 'short' }).replace('.', '');
-    const day = now.getDate();
-    const mo = now.toLocaleDateString('ru-RU', { month: 'short' });
-    trayDate.textContent = `${wd}, ${day} ${mo}`;
+    const locale = currentLang === 'en' ? 'en-US' : 'ru-RU';
+    if (currentLang === 'en') {
+      trayDate.textContent = now.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' });
+    } else {
+      const wd = now.toLocaleDateString(locale, { weekday: 'short' }).replace('.', '');
+      const day = now.getDate();
+      const mo = now.toLocaleDateString(locale, { month: 'short' });
+      trayDate.textContent = `${wd}, ${day} ${mo}`;
+    }
   }
 
   function stepCalendarMonth(dir) {
@@ -2638,7 +3349,15 @@
 
   function renderCalendar(dir = 0) {
     const first = new Date(calYear, calMonth, 1);
-    calMonthTitle.textContent = first.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+    const locale = currentLang === 'en' ? 'en-US' : 'ru-RU';
+    calMonthTitle.textContent = first.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+    const wdEls = calendarPanel?.querySelectorAll('.cal-weekdays span');
+    const wdLabels = t('cal.weekdays');
+    if (wdEls && Array.isArray(wdLabels)) {
+      wdEls.forEach((span, i) => {
+        if (wdLabels[i]) span.textContent = wdLabels[i];
+      });
+    }
     calDays.innerHTML = '';
 
     const startOffset = (first.getDay() + 6) % 7; // Monday = 0
@@ -2684,13 +3403,13 @@
   function formatCountdown(resetUnix) {
     if (!resetUnix) return '';
     const diff = Math.floor(resetUnix - Date.now() / 1000);
-    if (diff <= 0) return 'сброс сейчас';
+    if (diff <= 0) return t('usage.resetNow');
     const d = Math.floor(diff / 86400);
     const h = Math.floor((diff % 86400) / 3600);
     const m = Math.floor((diff % 3600) / 60);
-    if (d > 0) return `${d}д ${h}ч`;
-    if (h > 0) return `${h}ч ${String(m).padStart(2, '0')}м`;
-    return `${Math.max(1, m)}м`;
+    if (d > 0) return t('usage.cdDays', { d, h });
+    if (h > 0) return t('usage.cdHrs', { h, m: String(m).padStart(2, '0') });
+    return t('usage.cdMins', { m: Math.max(1, m) });
   }
 
   function statusToneClass(pct) {
@@ -2861,7 +3580,7 @@
       const dt = new Date(snap.updated_at_unix * 1000);
       const hh = String(dt.getHours()).padStart(2, '0');
       const mm = String(dt.getMinutes()).padStart(2, '0');
-      document.getElementById('usage-updated').textContent = `Обновлено ${hh}:${mm}`;
+      document.getElementById('usage-updated').textContent = t('usage.updatedAt', { time: `${hh}:${mm}` });
     }
   }
 
@@ -2871,18 +3590,18 @@
     const agy = usageState.antigravity || {};
     const c5 = formatCountdown(cdx.five_hour?.reset_at_unix);
     const cw = formatCountdown(cdx.weekly?.reset_at_unix);
-    document.getElementById('cdx-5h-lbl').textContent = c5 ? `5ч · сброс ${c5}` : '5ч';
-    document.getElementById('cdx-wk-lbl').textContent = cw ? `Неделя · сброс ${cw}` : 'Неделя';
+    document.getElementById('cdx-5h-lbl').textContent = c5 ? t('usage.5hReset', { time: c5 }) : t('usage.5h');
+    document.getElementById('cdx-wk-lbl').textContent = cw ? t('usage.weeklyReset', { time: cw }) : t('usage.weekly');
 
     const g5 = formatCountdown(agy.gemini_5h?.reset_at_unix);
     const gw = formatCountdown(agy.gemini_weekly?.reset_at_unix);
-    document.getElementById('agy-g5-lbl').textContent = g5 ? `Gemini 5ч · ${g5}` : 'Gemini 5ч';
-    document.getElementById('agy-gw-lbl').textContent = gw ? `Gemini нед · ${gw}` : 'Gemini нед';
+    document.getElementById('agy-g5-lbl').textContent = g5 ? t('usage.g5Reset', { time: g5 }) : t('usage.g5');
+    document.getElementById('agy-gw-lbl').textContent = gw ? t('usage.gwReset', { time: gw }) : t('usage.gw');
 
     const t5 = formatCountdown(agy.third_party_5h?.reset_at_unix);
     const tw = formatCountdown(agy.third_party_weekly?.reset_at_unix);
-    document.getElementById('agy-35-lbl').textContent = t5 ? `Claude / GPT · 5ч · ${t5}` : 'Claude / GPT · 5ч';
-    document.getElementById('agy-3w-lbl').textContent = tw ? `Claude / GPT · нед · ${tw}` : 'Claude / GPT · неделя';
+    document.getElementById('agy-35-lbl').textContent = t5 ? t('usage.t5Reset', { time: t5 }) : t('usage.t5');
+    document.getElementById('agy-3w-lbl').textContent = tw ? t('usage.twReset', { time: tw }) : t('usage.tw');
   }
 
   async function doUsageRefresh() {
@@ -2893,9 +3612,9 @@
       const fresh = await invoke('refresh_usage_now');
       renderUsage(fresh);
       pulseUsageCards();
-      showToast('Квоты AI Usage обновлены');
+      showToast(t('usage.refreshed'));
     } catch (e) {
-      showToast('Ошибка обновления квот');
+      showToast(t('usage.refreshError'));
     } finally {
       usageRefresh.classList.remove('spinning');
       triggerRefreshSpinOnce();
@@ -3224,7 +3943,7 @@
   });
 
   document.getElementById('btn-phone')?.addEventListener('click', () => {
-    invoke?.('launch_uri_cmd', { uri: 'ms-phone:' }).catch(() => showToast('Приложение «Связь с телефоном» не найдено'));
+    invoke?.('launch_uri_cmd', { uri: 'ms-phone:' }).catch(() => showToast(t('toast.phoneNotFound')));
     setMode(null);
   });
 
@@ -3284,6 +4003,13 @@
     if (widgetBtn) {
       e.stopPropagation();
       applyActiveWidget(widgetBtn.getAttribute('data-active-widget'), true);
+      return;
+    }
+
+    const langBtn = e.target.closest('.seg-btn[data-lang]');
+    if (langBtn) {
+      e.stopPropagation();
+      applyLanguage(langBtn.getAttribute('data-lang'), { persist: true });
     }
   });
 
@@ -3380,7 +4106,7 @@
     systemState.volume_percent = val;
     systemState.muted = val === 0;
     syncVolumeSliderVar(val);
-    ctrlVolVal.textContent = val === 0 ? 'Выкл' : `${val}%`;
+    ctrlVolVal.textContent = val === 0 ? t('common.off') : `${val}%`;
     ctrlMuteBtn.classList.toggle('is-muted', val === 0);
     ctrlMuteBtn.setAttribute('aria-pressed', String(val === 0));
     invoke?.('set_volume_cmd', { percent: val }).catch(() => {});
@@ -3457,7 +4183,7 @@
       try {
         pinnedStart = await invoke('toggle_pin_start', { entry: cur.entry });
         renderStart(appSearch.value);
-        showToast(`Добавлено в избранное: ${cur.entry.name}`);
+        showToast(t('drag.addedFav', { name: cur.entry.name }));
       } catch (err) {
         showToast(String(err));
       }
@@ -3474,7 +4200,7 @@
           dropX,
           dropY,
         });
-        showToast(msg || `Ярлык создан на рабочем столе: ${cur.entry.name}`);
+        showToast(msg || t('drag.shortcutCreated', { name: cur.entry.name }));
       } catch (err) {
         showToast(String(err));
       }
@@ -3534,6 +4260,7 @@
     applyDockMode('smart');
     applyActiveWidget('usage', false);
     setSysSortMode('ram');
+    applyLanguage('ru', { persist: false });
     syncVolumeSliderVar(systemState.volume_percent);
     updateClock();
     setInterval(updateClock, 1000);
@@ -3575,6 +4302,10 @@
       await listen('dock://active-widget-updated', (ev) => {
         applyActiveWidget(typeof ev.payload === 'string' ? ev.payload : ev.payload?.widget, false);
       });
+      await listen('dock://language-updated', (ev) => {
+        const nextLang = typeof ev.payload === 'string' ? ev.payload : ev.payload?.language;
+        if (nextLang) applyLanguage(nextLang, { persist: false });
+      });
       await listen('dock://dismiss-popups', () => {
         setMode(null);
       });
@@ -3603,8 +4334,9 @@
           applySwitchState(setInterceptWin, winKeyEnabled);
         }
         if (boot.autostart !== undefined) applySwitchState(setAutostart, boot.autostart);
+        if (boot.language) applyLanguage(boot.language, { persist: false });
       } catch (err) {
-        showToast('Ошибка инициализации: ' + String(err));
+        showToast(t('toast.initError', { err: String(err) }));
       }
     }
 

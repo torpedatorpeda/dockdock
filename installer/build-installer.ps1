@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 $RootDir = Resolve-Path (Join-Path $PSScriptRoot "..")
-$Version = "0.7.0"
+$Version = "0.8.0"
 $ReleaseExe = Join-Path $RootDir "target\release\dockdock.exe"
 $DistDir = Join-Path $RootDir "dist"
 $StageDir = Join-Path $DistDir "dockdock-$Version-win64-portable"

@@ -2324,8 +2324,8 @@ body.is-dragging-app .start-drop-zone:not(.hidden) {
 
 .pal-swatch-btn {
   position: relative;
-  height: 30px;
-  min-width: 30px;
+  height: 28px;
+  min-width: 28px;
   padding: 0 11px 0 8px;
   border-radius: var(--r-pill);
   border: 1px solid transparent;
@@ -2407,8 +2407,8 @@ body.is-dragging-app .start-drop-zone:not(.hidden) {
 
 .seg-btn {
   position: relative;
-  height: 26px;
-  padding: 0 12px;
+  height: 24px;
+  padding: 0 11px;
   border: none;
   border-radius: var(--r-pill);
   background: transparent;
@@ -3001,12 +3001,12 @@ body.size-glass .control-panel {
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   border-radius: var(--r-panel);
-  padding: 14px 14px 16px 18px;
+  padding: 12px 14px 14px 18px;
   z-index: 44;
   transform-origin: bottom center;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 @supports not selector(::-webkit-scrollbar) {
@@ -3088,8 +3088,8 @@ body.size-glass .settings-panel {
 .settings-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 11px 14px;
+  gap: 6px;
+  padding: 10px 13px;
   border-radius: var(--r-card);
   background: var(--surface-container-high);
 }
@@ -3140,8 +3140,8 @@ body.size-glass .settings-panel {
 .settings-switches {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-top: 6px;
+  gap: 4px;
+  padding-top: 5px;
   border-top: 1px solid var(--outline);
 }
 
@@ -3150,7 +3150,7 @@ body.size-glass .settings-panel {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 4px 2px;
+  padding: 3px 2px;
 }
 
 .settings-switch-meta {

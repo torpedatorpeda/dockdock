@@ -4,11 +4,18 @@
 
 A lightweight floating desktop dock for Windows 11 built with **Tauri 2 + Rust + Win32 API**, styled with **Material 3 Expressive** opaque tonal surfaces.
 
-> **Note:** The repository documentation and installer are localized in English and Russian. The app interface is currently in Russian (English UI localization is planned for a future release).
+## Screenshots
 
-## Features (v0.7.0)
+| Dark · Sapphire (`AI Usage`) | Light · Terracotta (`System` — Top by CPU) |
+| :---: | :---: |
+| ![AI Usage dark Sapphire](docs/screenshots/dock-ai-usage-dark.png) | ![System monitor light Terracotta](docs/screenshots/system-monitor-light.png) |
+| **Dark · Iris (`Per-app Volume Mixer`)** | **Light · Sage (`Settings & EN / RU`)** |
+| ![Volume mixer dark Iris](docs/screenshots/volume-mixer-dark.png) | ![Settings light Sage](docs/screenshots/settings-light.png) |
 
-- **Material 3 Expressive design:** 4 dynamic palettes (`blue`, `sage`, `clay`, `iris`), Dark & Light themes, and two size presets (`compact` / `glass`).
+## Features (v0.8.0)
+
+- **Full `EN / RU` localization:** auto-detects Windows UI language on first launch (`GetUserDefaultUILanguage`), live toggle in Settings updates the entire interface and system tray menu immediately without restarting.
+- **Material 3 Expressive design:** 4 dynamic palettes (`blue` Sapphire, `sage` Sage, `clay` Terracotta, `iris` Lavender), Dark & Light themes, and two size presets (`compact` / `glass`).
 - **Windows taskbar replacement:** hides `Shell_TrayWnd` and `Shell_SecondaryTrayWnd` with guaranteed restoration on normal exit, panic hook, and emergency hotkey. Can be toggled live from Settings.
 - **Start Menu & `Win` key interception:** fast discovery of `.lnk` and UWP apps, pinning, drag-and-drop into favorites or directly onto the desktop at exact drop coordinates (`IFolderView`), and app uninstall. `Win+<key>` shortcuts continue to work normally.
 - **Background apps (`^`):** live open windows and notification area (`NotifyIconSettings`) entries with minimize/restore toggling and clean close (`WM_CLOSE` first).
@@ -16,7 +23,7 @@ A lightweight floating desktop dock for Windows 11 built with **Tauri 2 + Rust +
 - **Stacked dual widget (`AI Usage` ↔ `System`):** one right-side capsule with 2 vertical indicator dots. Scroll the mouse wheel or click a dot to switch between AI Usage quotas and live system telemetry; click the capsule to expand.
 - **System Monitor:** CPU usage, core count, and **top 5 processes by CPU** (`GetProcessTimes`, click the Processor card); RAM usage and **top 5 processes by memory** (click the Memory card); system drive space; network throughput (Rx/Tx); uptime.
 - **Per-app Volume Mixer:** master volume plus individual app sliders and mute toggles directly in the Control Center via Core Audio (`IAudioSessionManager2`), grouped by executable with a separate System Sounds row.
-- **Dedicated Settings panel:** palettes, theme, size, visibility mode, default widget, taskbar replacement toggle, `Win` key interception toggle, autostart toggle (**off by default**), quick access to Windows Settings & config directory, and emergency exit reference.
+- **Dedicated Settings panel:** language, palettes, theme, size, visibility mode, default widget, taskbar replacement toggle, `Win` key interception toggle, autostart toggle (**off by default**), quick access to Windows Settings & config directory, and emergency exit reference.
 
 ## Hotkeys & CLI Flags
 
@@ -32,8 +39,8 @@ A lightweight floating desktop dock for Windows 11 built with **Tauri 2 + Rust +
 
 Download from the [Releases](../../releases) page:
 
-- **`dockdock-0.7.0-setup.exe`** — per-user Inno Setup 6 installer (no admin rights required; optional desktop shortcut and autostart, both unchecked by default; automatically runs `--restore-taskbar` on uninstall).
-- **`dockdock-0.7.0-win64-portable.zip`** — portable archive (`dockdock.exe`, `README.md`, `README.ru.md`, `LICENSE`).
+- **`dockdock-0.8.0-setup.exe`** — per-user Inno Setup 6 installer (no admin rights required; English/Russian wizard; optional desktop shortcut and autostart, both unchecked by default; automatically runs `--restore-taskbar` on uninstall).
+- **`dockdock-0.8.0-win64-portable.zip`** — portable archive (`dockdock.exe`, `README.md`, `README.ru.md`, `LICENSE`).
 
 Configuration is saved atomically to `%APPDATA%\dockdock\config.json`.
 
@@ -64,7 +71,7 @@ Install **Inno Setup 6** (optional — required only for the Setup `.exe`), then
 .\installer\build-installer.ps1
 ```
 
-The script builds the release binary, packages `dist\dockdock-0.7.0-win64-portable.zip`, and creates `installer\output\dockdock-0.7.0-setup.exe` when `ISCC.exe` is available.
+The script builds the release binary, packages `dist\dockdock-0.8.0-win64-portable.zip`, and creates `installer\output\dockdock-0.8.0-setup.exe` when `ISCC.exe` is available.
 
 ## Project Structure
 
@@ -72,7 +79,7 @@ The script builds the release binary, packages `dist\dockdock-0.7.0-win64-portab
 dockdock/
 ├── src/                    # Rust / Win32 API / Tauri IPC backend
 │   ├── main.rs             # Entry point, IPC commands, tray icon, hit-test loop
-│   ├── config.rs           # DockConfig, palettes, themes, atomic persistence
+│   ├── config.rs           # DockConfig, Language (EN/RU), palettes, atomic persistence
 │   ├── taskbar.rs          # Windows taskbar hide/restore and Ctrl+Alt+Shift+Q
 │   ├── win_key.rs          # Low-level standalone Win key hook (WH_KEYBOARD_LL)
 │   ├── visibility.rs       # Smart hide (fullscreen / overlap / autohide)
@@ -82,6 +89,7 @@ dockdock/
 │   ├── system.rs           # CPU/RAM/Disk/Net, top processes, Core Audio mixer
 │   └── usage.rs            # AI Usage polling (Codex / Antigravity)
 ├── ui/                     # WebView2 frontend (HTML / CSS / JS, zero bundler)
+├── docs/screenshots/       # Interface screenshots for README
 ├── capabilities/           # Tauri permissions
 ├── icons/                  # Application icons
 ├── installer/              # Inno Setup 6 script and packaging script

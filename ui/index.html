@@ -17,79 +17,79 @@
       <div id="drag-ghost-icon" class="drag-ghost-icon"></div>
     </div>
 
-    <!-- START MENU (v0.7.0: clean 8-col dense grid, large squircles, drag-to-pin) -->
-    <div id="start-panel" class="m3-surface start-panel hidden" role="dialog" aria-label="Меню Пуск">
+    <!-- START MENU (v0.8.0: clean 8-col dense grid, large squircles, drag-to-pin, i18n) -->
+    <div id="start-panel" class="m3-surface start-panel hidden" role="dialog" aria-label="Меню Пуск" data-i18n-aria="start.aria">
       <div class="start-search-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input id="app-search" name="app-search" type="text" placeholder="Поиск приложения…" aria-label="Поиск приложения" autocomplete="off" spellcheck="false" />
+        <input id="app-search" name="app-search" type="text" placeholder="Поиск приложения…" data-i18n-placeholder="start.searchPlaceholder" aria-label="Поиск приложения" data-i18n-aria="start.searchAria" autocomplete="off" spellcheck="false" />
         <kbd id="search-enter-hint" class="search-hint hidden" aria-hidden="true" translate="no">Enter</kbd>
-        <button id="search-clear" class="search-clear hidden" type="button" aria-label="Очистить поиск" title="Очистить">×</button>
+        <button id="search-clear" class="search-clear hidden" type="button" aria-label="Очистить поиск" data-i18n-aria="start.searchClearAria" title="Очистить" data-i18n-title="start.searchClearTitle">×</button>
       </div>
 
       <!-- Drop zone shown while dragging an app icon (above Pinned block) -->
-      <div id="start-drop-zone" class="start-drop-zone hidden" role="region" aria-label="Зона добавления в избранное">
+      <div id="start-drop-zone" class="start-drop-zone hidden" role="region" aria-label="Зона добавления в избранное" data-i18n-aria="start.dropZoneAria">
         <svg class="drop-zone-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
         </svg>
-        <span id="start-drop-zone-lbl">В избранное</span>
+        <span id="start-drop-zone-lbl" data-i18n="start.dropZone">В избранное</span>
       </div>
 
       <div id="start-scroll" class="start-scroll">
-        <section class="start-pinned-block" aria-label="Закреплённые приложения">
+        <section class="start-pinned-block" aria-label="Закреплённые приложения" data-i18n-aria="start.pinnedAria">
           <div class="start-block-head">
-            <span class="start-block-title">Закреплённые</span>
+            <span class="start-block-title" data-i18n="start.pinned">Закреплённые</span>
             <span id="start-pinned-count" class="start-block-count tabular">0</span>
           </div>
           <div id="start-grid-top" class="start-grid"></div>
         </section>
-        <div id="start-rest-label" class="start-section-label">Все приложения</div>
+        <div id="start-rest-label" class="start-section-label" data-i18n="start.allApps">Все приложения</div>
         <div id="start-grid-rest" class="start-grid"></div>
-        <div id="start-empty" class="start-empty hidden">Ничего не найдено</div>
+        <div id="start-empty" class="start-empty hidden" data-i18n="start.empty">Ничего не найдено</div>
       </div>
 
       <div class="start-footer">
         <div class="start-footer-left">
-          <button id="btn-phone" class="footer-pill" type="button" title="Связь с телефоном">
+          <button id="btn-phone" class="footer-pill" type="button" title="Связь с телефоном" data-i18n-title="start.phoneTitle">
             <svg class="w-35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
               <line x1="10" y1="18.5" x2="14" y2="18.5" stroke-linecap="round"></line>
             </svg>
-            <span>Телефон</span>
+            <span data-i18n="start.phone">Телефон</span>
           </button>
-          <button id="btn-exit-start" class="footer-pill footer-exit" type="button" title="Выход из dockdock">
+          <button id="btn-exit-start" class="footer-pill footer-exit" type="button" title="Выход из dockdock" data-i18n-title="start.exitTitle">
             <svg class="w-35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
               <polyline points="16 17 21 12 16 7"></polyline>
               <line x1="21" y1="12" x2="9" y2="12"></line>
             </svg>
-            <span>Выход</span>
+            <span data-i18n="start.exit">Выход</span>
           </button>
         </div>
 
         <div class="start-stats tabular">
           <span><span translate="no">CPU</span> <strong id="stat-cpu">—%</strong></span>
           <span><span translate="no">RAM</span> <strong id="stat-ram">—%</strong></span>
-          <span>Работает <strong id="stat-uptime">—</strong></span>
+          <span><span data-i18n="start.uptime">Работает</span> <strong id="stat-uptime">—</strong></span>
         </div>
 
         <div class="start-footer-right">
-          <button id="btn-start-wifi" class="round-btn" type="button" aria-label="Параметры сети Wi-Fi" title="Сеть / Wi-Fi">
+          <button id="btn-start-wifi" class="round-btn" type="button" aria-label="Параметры сети Wi-Fi" data-i18n-aria="start.wifiAria" title="Сеть / Wi-Fi" data-i18n-title="start.wifiTitle">
             <svg class="w-35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M5 12.55a11 11 0 0 1 14 0"></path>
               <path d="M8.5 16a6 6 0 0 1 7 0"></path>
               <circle cx="12" cy="19.5" r="0.8" fill="currentColor"></circle>
             </svg>
           </button>
-          <button id="btn-start-settings" class="round-btn" type="button" aria-label="Настройки dockdock" aria-expanded="false" aria-controls="settings-panel" title="Настройки dockdock">
+          <button id="btn-start-settings" class="round-btn" type="button" aria-label="Настройки dockdock" data-i18n-aria="start.settingsAria" aria-expanded="false" aria-controls="settings-panel" title="Настройки dockdock" data-i18n-title="start.settingsTitle">
             <svg class="w-35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
             </svg>
           </button>
-          <button id="btn-start-power" class="round-btn" type="button" aria-label="Меню питания" title="Питание">
+          <button id="btn-start-power" class="round-btn" type="button" aria-label="Меню питания" data-i18n-aria="start.powerAria" title="Питание" data-i18n-title="start.powerTitle">
             <svg class="w-35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
               <line x1="12" y1="2" x2="12" y2="12"></line>
@@ -101,235 +101,243 @@
 
     <!-- APP RIGHT-CLICK CONTEXT MENU -->
     <div id="ctx-menu" class="ctx-menu hidden" role="menu">
-      <div id="ctx-title" class="ctx-title">Приложение</div>
-      <button class="ctx-item" type="button" role="menuitem" data-action="open">Открыть</button>
-      <button class="ctx-item" type="button" role="menuitem" data-action="admin">Запуск от имени администратора</button>
-      <button class="ctx-item" type="button" role="menuitem" data-action="reveal">Расположение файла</button>
-      <button class="ctx-item" type="button" role="menuitem" data-action="pin-dock" id="ctx-pin-dock">Закрепить в доке</button>
-      <button class="ctx-item" type="button" role="menuitem" data-action="pin-start" id="ctx-pin-start">Закрепить вверху меню</button>
-      <button class="ctx-item hidden" type="button" role="menuitem" data-action="close-win" id="ctx-close-win">Закрыть окно</button>
+      <div id="ctx-title" class="ctx-title" data-i18n="ctx.defaultTitle">Приложение</div>
+      <button class="ctx-item" type="button" role="menuitem" data-action="open" data-i18n="ctx.open">Открыть</button>
+      <button class="ctx-item" type="button" role="menuitem" data-action="admin" data-i18n="ctx.admin">Запуск от имени администратора</button>
+      <button class="ctx-item" type="button" role="menuitem" data-action="reveal" data-i18n="ctx.reveal">Расположение файла</button>
+      <button class="ctx-item" type="button" role="menuitem" data-action="pin-dock" id="ctx-pin-dock" data-i18n="ctx.pinDock">Закрепить в доке</button>
+      <button class="ctx-item" type="button" role="menuitem" data-action="pin-start" id="ctx-pin-start" data-i18n="ctx.pinStart">Закрепить вверху меню</button>
+      <button class="ctx-item hidden" type="button" role="menuitem" data-action="close-win" id="ctx-close-win" data-i18n="ctx.closeWin">Закрыть окно</button>
       <div class="ctx-sep" role="separator"></div>
-      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-action="uninstall" id="ctx-uninstall">Удалить…</button>
+      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-action="uninstall" id="ctx-uninstall" data-i18n="ctx.uninstall">Удалить…</button>
     </div>
 
     <!-- TRAY RIGHT-CLICK CONTEXT MENU (strictly 3 items) -->
     <div id="tray-ctx-menu" class="ctx-menu tray-ctx-menu hidden" role="menu">
-      <div id="tray-ctx-title" class="ctx-title">Приложение</div>
-      <button class="ctx-item" type="button" role="menuitem" data-tray-action="open">Открыть</button>
-      <button class="ctx-item" type="button" role="menuitem" data-tray-action="reveal" id="tray-ctx-reveal">Расположение файла</button>
+      <div id="tray-ctx-title" class="ctx-title" data-i18n="trayCtx.defaultTitle">Приложение</div>
+      <button class="ctx-item" type="button" role="menuitem" data-tray-action="open" data-i18n="trayCtx.open">Открыть</button>
+      <button class="ctx-item" type="button" role="menuitem" data-tray-action="reveal" id="tray-ctx-reveal" data-i18n="trayCtx.reveal">Расположение файла</button>
       <div class="ctx-sep" role="separator"></div>
-      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-tray-action="close">Закрыть</button>
+      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-tray-action="close" data-i18n="trayCtx.close">Закрыть</button>
     </div>
 
     <!-- DOCK BACKGROUND CONTEXT MENU -->
     <div id="dock-ctx-menu" class="ctx-menu dock-ctx-menu hidden" role="menu">
-      <div class="ctx-title" translate="no">dockdock v0.7.0</div>
-      <button class="ctx-item" type="button" role="menuitem" data-dock-action="open-settings">Настройки dockdock…</button>
-      <button class="ctx-item" type="button" role="menuitem" data-dock-action="toggle-size" id="dock-ctx-size">Размер: Крупный</button>
-      <button class="ctx-item" type="button" role="menuitem" data-dock-action="cycle-dock-mode" id="dock-ctx-mode">Показ: Всегда</button>
+      <div class="ctx-title" translate="no">dockdock v0.8.0</div>
+      <button class="ctx-item" type="button" role="menuitem" data-dock-action="open-settings" data-i18n="dockCtx.settings">Настройки dockdock…</button>
+      <button class="ctx-item" type="button" role="menuitem" data-dock-action="toggle-size" id="dock-ctx-size" data-i18n="dockCtx.sizeLarge">Размер: Крупный</button>
+      <button class="ctx-item" type="button" role="menuitem" data-dock-action="cycle-dock-mode" id="dock-ctx-mode" data-i18n="dockCtx.modeAlways">Показ: Всегда</button>
       <div class="ctx-sep" role="separator"></div>
-      <button class="ctx-item" type="button" role="menuitem" data-dock-action="refresh-win">Обновить окна</button>
-      <button class="ctx-item" type="button" role="menuitem" data-dock-action="refresh-apps">Пересканировать приложения</button>
-      <button class="ctx-item" type="button" role="menuitem" data-dock-action="refresh-usage">Обновить AI Usage</button>
+      <button class="ctx-item" type="button" role="menuitem" data-dock-action="refresh-win" data-i18n="dockCtx.refreshWin">Обновить окна</button>
+      <button class="ctx-item" type="button" role="menuitem" data-dock-action="refresh-apps" data-i18n="dockCtx.refreshApps">Пересканировать приложения</button>
+      <button class="ctx-item" type="button" role="menuitem" data-dock-action="refresh-usage" data-i18n="dockCtx.refreshUsage">Обновить AI Usage</button>
       <div class="ctx-sep" role="separator"></div>
-      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-dock-action="quit">Выход и панель Windows</button>
+      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-dock-action="quit" data-i18n="dockCtx.quit">Выход и панель Windows</button>
     </div>
 
     <!-- BACKGROUND PROGRAMS (^): FULL LIST, ZERO SCROLLBAR -->
-    <div id="tray-panel" class="m3-surface tray-panel hidden" role="dialog" aria-label="Фоновые программы">
+    <div id="tray-panel" class="m3-surface tray-panel hidden" role="dialog" aria-label="Фоновые программы" data-i18n-aria="tray.aria">
       <div class="tray-panel-header">
-        <span>Фоновые программы</span>
+        <span data-i18n="tray.title">Фоновые программы</span>
         <span id="tray-count" class="tray-count tabular">0</span>
       </div>
       <div id="tray-list" class="tray-list"></div>
     </div>
 
     <!-- QUICK CONTROLS & PER-APP VOLUME MIXER -->
-    <div id="control-panel" class="m3-surface control-panel hidden" role="dialog" aria-label="Центр управления">
+    <div id="control-panel" class="m3-surface control-panel hidden" role="dialog" aria-label="Центр управления" data-i18n-aria="ctrl.aria">
       <div class="ctrl-row">
         <div class="ctrl-net-info">
           <div id="ctrl-net-icon" class="ctrl-badge" aria-hidden="true"></div>
           <div class="ctrl-net-text">
-            <div class="ctrl-label" id="ctrl-net-title">Сеть</div>
-            <div class="ctrl-sub" id="ctrl-net-sub">Проверка…</div>
+            <div class="ctrl-label" id="ctrl-net-title" data-i18n="ctrl.netTitle">Сеть</div>
+            <div class="ctrl-sub" id="ctrl-net-sub" data-i18n="ctrl.netChecking">Проверка…</div>
           </div>
         </div>
-        <button id="ctrl-net-open" class="ctrl-link-btn" type="button">Параметры</button>
+        <button id="ctrl-net-open" class="ctrl-link-btn" type="button" data-i18n="ctrl.netOpen">Параметры</button>
       </div>
       <div class="ctrl-sep" role="separator"></div>
       <div class="ctrl-vol-block">
         <div class="ctrl-vol-top">
-          <span>Общая громкость</span>
+          <span data-i18n="ctrl.masterVol">Общая громкость</span>
           <span id="ctrl-vol-val" class="tabular">50%</span>
         </div>
         <div class="ctrl-vol-row">
-          <button id="ctrl-mute-btn" class="ctrl-mute-btn" type="button" aria-label="Отключить или включить звук" title="Звук вкл/выкл"></button>
-          <input id="ctrl-vol-slider" name="volume" type="range" min="0" max="100" value="50" class="ctrl-slider" aria-label="Общая громкость" />
+          <button id="ctrl-mute-btn" class="ctrl-mute-btn" type="button" aria-label="Отключить или включить звук" data-i18n-aria="ctrl.muteAria" title="Звук вкл/выкл" data-i18n-title="ctrl.muteTitle"></button>
+          <input id="ctrl-vol-slider" name="volume" type="range" min="0" max="100" value="50" class="ctrl-slider" aria-label="Общая громкость" data-i18n-aria="ctrl.masterVol" />
         </div>
       </div>
       <div class="ctrl-sep" role="separator"></div>
       <div class="ctrl-apps-block">
         <div class="ctrl-apps-head">
-          <span>Приложения</span>
+          <span data-i18n="ctrl.apps">Приложения</span>
           <span id="ctrl-apps-count" class="tray-count ctrl-apps-count tabular">0</span>
         </div>
         <div id="ctrl-app-sessions" class="ctrl-app-sessions"></div>
-        <div id="ctrl-apps-empty" class="ctrl-apps-empty hidden">Нет активных источников звука</div>
+        <div id="ctrl-apps-empty" class="ctrl-apps-empty hidden" data-i18n="ctrl.appsEmpty">Нет активных источников звука</div>
       </div>
     </div>
 
-    <!-- DOCKDOCK SETTINGS PANEL (v0.7.0) -->
-    <div id="settings-panel" class="m3-surface settings-panel hidden" role="dialog" aria-label="Настройки dockdock">
+    <!-- DOCKDOCK SETTINGS PANEL (v0.8.0) -->
+    <div id="settings-panel" class="m3-surface settings-panel hidden" role="dialog" aria-label="Настройки dockdock" data-i18n-aria="settings.aria">
       <div class="settings-head">
         <div class="settings-head-left">
-          <h2 class="settings-title">Настройки</h2>
-          <span class="settings-ver-badge" translate="no">dockdock v0.7.0</span>
+          <h2 class="settings-title" data-i18n="settings.title">Настройки</h2>
+          <span class="settings-ver-badge" translate="no">dockdock v0.8.0</span>
         </div>
-        <button id="settings-close" class="mini-icon-btn" type="button" aria-label="Закрыть настройки" title="Закрыть">×</button>
+        <button id="settings-close" class="mini-icon-btn" type="button" aria-label="Закрыть настройки" data-i18n-aria="settings.closeAria" title="Закрыть" data-i18n-title="settings.closeTitle">×</button>
       </div>
 
-      <section class="settings-section" aria-label="Внешний вид">
-        <h3 class="settings-section-title">Внешний вид</h3>
+      <section class="settings-section" aria-label="Внешний вид" data-i18n-aria="settings.appearance">
+        <h3 class="settings-section-title" data-i18n="settings.appearance">Внешний вид</h3>
         <div class="settings-row">
-          <span class="settings-row-label">Палитра</span>
-          <div class="palette-group settings-palette-group" role="group" aria-label="Палитра Material You">
-            <button class="pal-swatch-btn active" type="button" data-palette="blue" aria-label="Палитра Сапфир" aria-pressed="true" title="Сапфир">
+          <span class="settings-row-label" data-i18n="settings.palette">Палитра</span>
+          <div class="palette-group settings-palette-group" role="group" aria-label="Палитра Material You" data-i18n-aria="settings.paletteAria">
+            <button class="pal-swatch-btn active" type="button" data-palette="blue" aria-label="Палитра Сапфир" data-i18n-aria="pal.blueAria" aria-pressed="true" title="Сапфир" data-i18n-title="pal.blue">
               <span class="pal-dot" aria-hidden="true"></span>
-              <span class="pal-label">Сапфир</span>
+              <span class="pal-label" data-i18n="pal.blue">Сапфир</span>
             </button>
-            <button class="pal-swatch-btn" type="button" data-palette="sage" aria-label="Палитра Шалфей" aria-pressed="false" title="Шалфей">
+            <button class="pal-swatch-btn" type="button" data-palette="sage" aria-label="Палитра Шалфей" data-i18n-aria="pal.sageAria" aria-pressed="false" title="Шалфей" data-i18n-title="pal.sage">
               <span class="pal-dot" aria-hidden="true"></span>
-              <span class="pal-label">Шалфей</span>
+              <span class="pal-label" data-i18n="pal.sage">Шалфей</span>
             </button>
-            <button class="pal-swatch-btn" type="button" data-palette="clay" aria-label="Палитра Терракота" aria-pressed="false" title="Терракота">
+            <button class="pal-swatch-btn" type="button" data-palette="clay" aria-label="Палитра Терракота" data-i18n-aria="pal.clayAria" aria-pressed="false" title="Терракота" data-i18n-title="pal.clay">
               <span class="pal-dot" aria-hidden="true"></span>
-              <span class="pal-label">Терракота</span>
+              <span class="pal-label" data-i18n="pal.clay">Терракота</span>
             </button>
-            <button class="pal-swatch-btn" type="button" data-palette="iris" aria-label="Палитра Лаванда" aria-pressed="false" title="Лаванда">
+            <button class="pal-swatch-btn" type="button" data-palette="iris" aria-label="Палитра Лаванда" data-i18n-aria="pal.irisAria" aria-pressed="false" title="Лаванда" data-i18n-title="pal.iris">
               <span class="pal-dot" aria-hidden="true"></span>
-              <span class="pal-label">Лаванда</span>
+              <span class="pal-label" data-i18n="pal.iris">Лаванда</span>
             </button>
           </div>
         </div>
 
         <div class="settings-row">
-          <span class="settings-row-label">Тема</span>
-          <div class="seg-group" role="group" aria-label="Тема оформления">
-            <button class="seg-btn active" type="button" data-theme="dark" aria-pressed="true">Тёмная</button>
-            <button class="seg-btn" type="button" data-theme="light" aria-pressed="false">Светлая</button>
+          <span class="settings-row-label" data-i18n="settings.theme">Тема</span>
+          <div class="seg-group" role="group" aria-label="Тема оформления" data-i18n-aria="settings.themeAria">
+            <button class="seg-btn active" type="button" data-theme="dark" aria-pressed="true" data-i18n="settings.themeDark">Тёмная</button>
+            <button class="seg-btn" type="button" data-theme="light" aria-pressed="false" data-i18n="settings.themeLight">Светлая</button>
           </div>
         </div>
 
         <div class="settings-row">
-          <span class="settings-row-label">Размер</span>
-          <div class="seg-group" role="group" aria-label="Размер панели">
-            <button class="seg-btn active" type="button" data-size="compact" aria-pressed="true">Компакт</button>
-            <button class="seg-btn" type="button" data-size="glass" aria-pressed="false">Крупный</button>
+          <span class="settings-row-label" data-i18n="settings.size">Размер</span>
+          <div class="seg-group" role="group" aria-label="Размер панели" data-i18n-aria="settings.sizeAria">
+            <button class="seg-btn active" type="button" data-size="compact" aria-pressed="true" data-i18n="settings.sizeCompact">Компакт</button>
+            <button class="seg-btn" type="button" data-size="glass" aria-pressed="false" data-i18n="settings.sizeLarge">Крупный</button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-row-label" data-i18n="settings.language">Язык</span>
+          <div class="seg-group" role="group" aria-label="Язык интерфейса" data-i18n-aria="settings.languageAria">
+            <button class="seg-btn active" type="button" data-lang="ru" aria-pressed="true" translate="no">Русский</button>
+            <button class="seg-btn" type="button" data-lang="en" aria-pressed="false" translate="no">English</button>
           </div>
         </div>
       </section>
 
-      <section class="settings-section" aria-label="Поведение">
-        <h3 class="settings-section-title">Поведение</h3>
+      <section class="settings-section" aria-label="Поведение" data-i18n-aria="settings.behavior">
+        <h3 class="settings-section-title" data-i18n="settings.behavior">Поведение</h3>
         <div class="settings-row settings-row-stack-sm">
-          <span class="settings-row-label">Режим показа дока</span>
-          <div class="seg-group seg-group-wrap" role="group" aria-label="Режим показа дока">
-            <button class="seg-btn active" type="button" data-dock-mode="always" aria-pressed="true">Всегда</button>
-            <button class="seg-btn" type="button" data-dock-mode="smart" aria-pressed="false">Умный</button>
-            <button class="seg-btn" type="button" data-dock-mode="fullscreen" aria-pressed="false">Полный</button>
-            <button class="seg-btn" type="button" data-dock-mode="autohide" aria-pressed="false">Авто</button>
+          <span class="settings-row-label" data-i18n="settings.dockMode">Режим показа дока</span>
+          <div class="seg-group seg-group-wrap" role="group" aria-label="Режим показа дока" data-i18n-aria="settings.dockMode">
+            <button class="seg-btn active" type="button" data-dock-mode="always" aria-pressed="true" data-i18n="settings.modeAlways">Всегда</button>
+            <button class="seg-btn" type="button" data-dock-mode="smart" aria-pressed="false" data-i18n="settings.modeSmart">Умный</button>
+            <button class="seg-btn" type="button" data-dock-mode="fullscreen" aria-pressed="false" data-i18n="settings.modeFullscreen">Полный</button>
+            <button class="seg-btn" type="button" data-dock-mode="autohide" aria-pressed="false" data-i18n="settings.modeAutohide">Авто</button>
           </div>
         </div>
 
         <div class="settings-row">
-          <span class="settings-row-label">Виджет по умолчанию</span>
-          <div class="seg-group" role="group" aria-label="Виджет по умолчанию">
+          <span class="settings-row-label" data-i18n="settings.defaultWidget">Виджет по умолчанию</span>
+          <div class="seg-group" role="group" aria-label="Виджет по умолчанию" data-i18n-aria="settings.defaultWidget">
             <button class="seg-btn active" type="button" data-active-widget="usage" aria-pressed="true" translate="no">AI Usage</button>
-            <button class="seg-btn" type="button" data-active-widget="sys" aria-pressed="false">Система</button>
+            <button class="seg-btn" type="button" data-active-widget="sys" aria-pressed="false" data-i18n="sys.title">Система</button>
           </div>
         </div>
 
         <div class="settings-switches">
           <div class="settings-switch-row">
             <div class="settings-switch-meta">
-              <span class="settings-switch-title">Заменять панель задач Windows</span>
-              <span class="settings-switch-desc">Скрывает стандартную панель и держит dockdock снизу</span>
+              <span class="settings-switch-title" data-i18n="settings.replaceTaskbar">Заменять панель задач Windows</span>
+              <span class="settings-switch-desc" data-i18n="settings.replaceTaskbarDesc">Скрывает стандартную панель и держит dockdock снизу</span>
             </div>
-            <button id="set-replace-taskbar" class="m3-switch" type="button" role="switch" aria-checked="false" aria-label="Заменять панель задач Windows">
+            <button id="set-replace-taskbar" class="m3-switch" type="button" role="switch" aria-checked="false" aria-label="Заменять панель задач Windows" data-i18n-aria="settings.replaceTaskbar">
               <span class="m3-switch-thumb" aria-hidden="true"></span>
             </button>
           </div>
 
           <div class="settings-switch-row">
             <div class="settings-switch-meta">
-              <span class="settings-switch-title">Открывать Пуск по клавише Win</span>
-              <span class="settings-switch-desc">Перехватывает одиночный и двойной Win, сочетания Win+E/R работают</span>
+              <span class="settings-switch-title" data-i18n="settings.interceptWin">Открывать Пуск по клавише Win</span>
+              <span class="settings-switch-desc" data-i18n="settings.interceptWinDesc">Перехватывает одиночный и двойной Win, сочетания Win+E/R работают</span>
             </div>
-            <button id="set-intercept-win" class="m3-switch" type="button" role="switch" aria-checked="false" aria-label="Открывать Пуск по клавише Win">
+            <button id="set-intercept-win" class="m3-switch" type="button" role="switch" aria-checked="false" aria-label="Открывать Пуск по клавише Win" data-i18n-aria="settings.interceptWin">
               <span class="m3-switch-thumb" aria-hidden="true"></span>
             </button>
           </div>
 
           <div class="settings-switch-row">
             <div class="settings-switch-meta">
-              <span class="settings-switch-title">Запускать вместе с Windows</span>
-              <span class="settings-switch-desc">Добавляет dockdock в автозагрузку текущего пользователя</span>
+              <span class="settings-switch-title" data-i18n="settings.autostart">Запускать вместе с Windows</span>
+              <span class="settings-switch-desc" data-i18n="settings.autostartDesc">Добавляет dockdock в автозагрузку текущего пользователя</span>
             </div>
-            <button id="set-autostart" class="m3-switch" type="button" role="switch" aria-checked="false" aria-label="Запускать вместе с Windows">
+            <button id="set-autostart" class="m3-switch" type="button" role="switch" aria-checked="false" aria-label="Запускать вместе с Windows" data-i18n-aria="settings.autostart">
               <span class="m3-switch-thumb" aria-hidden="true"></span>
             </button>
           </div>
         </div>
       </section>
 
-      <section class="settings-section" aria-label="Система и безопасность">
-        <h3 class="settings-section-title">Система и безопасность</h3>
+      <section class="settings-section" aria-label="Система и безопасность" data-i18n-aria="settings.system">
+        <h3 class="settings-section-title" data-i18n="settings.system">Система и безопасность</h3>
         <div class="settings-links">
-          <button id="set-open-win-settings" class="footer-pill settings-link-btn" type="button">Параметры Windows</button>
-          <button id="set-open-config-dir" class="footer-pill settings-link-btn" type="button">Папка конфига</button>
-          <button id="set-refresh-usage" class="footer-pill settings-link-btn" type="button">Обновить AI Usage</button>
+          <button id="set-open-win-settings" class="footer-pill settings-link-btn" type="button" data-i18n="settings.winSettings">Параметры Windows</button>
+          <button id="set-open-config-dir" class="footer-pill settings-link-btn" type="button" data-i18n="settings.configDir">Папка конфига</button>
+          <button id="set-refresh-usage" class="footer-pill settings-link-btn" type="button" data-i18n="settings.refreshUsage">Обновить AI Usage</button>
         </div>
 
         <div class="settings-hotkey-box">
           <kbd class="settings-kbd" translate="no">Ctrl + Alt + Shift + Q</kbd>
-          <span class="settings-hotkey-text">— мгновенный выход и возврат стандартной панели Windows</span>
+          <span class="settings-hotkey-text" data-i18n="settings.hotkeyDesc">— мгновенный выход и возврат стандартной панели Windows</span>
         </div>
 
-        <button id="set-quit" class="settings-quit-btn" type="button">Выход и вернуть панель Windows</button>
+        <button id="set-quit" class="settings-quit-btn" type="button" data-i18n="settings.quit">Выход и вернуть панель Windows</button>
       </section>
     </div>
 
     <!-- CALENDAR POPUP -->
-    <div id="calendar-panel" class="m3-surface calendar-panel hidden" role="dialog" aria-label="Календарь">
+    <div id="calendar-panel" class="m3-surface calendar-panel hidden" role="dialog" aria-label="Календарь" data-i18n-aria="cal.aria">
       <div class="cal-head">
         <div id="cal-month-title" class="cal-title">Декабрь 2026</div>
         <div class="cal-nav">
-          <button id="cal-prev" class="mini-icon-btn" type="button" aria-label="Предыдущий месяц" title="Предыдущий месяц">‹</button>
-          <button id="cal-today" class="mini-icon-btn cal-today-btn" type="button" aria-label="Перейти к сегодня" title="Сегодня">●</button>
-          <button id="cal-next" class="mini-icon-btn" type="button" aria-label="Следующий месяц" title="Следующий месяц">›</button>
+          <button id="cal-prev" class="mini-icon-btn" type="button" aria-label="Предыдущий месяц" data-i18n-aria="cal.prev" title="Предыдущий месяц" data-i18n-title="cal.prev">‹</button>
+          <button id="cal-today" class="mini-icon-btn cal-today-btn" type="button" aria-label="Перейти к сегодня" data-i18n-aria="cal.todayAria" title="Сегодня" data-i18n-title="cal.today">●</button>
+          <button id="cal-next" class="mini-icon-btn" type="button" aria-label="Следующий месяц" data-i18n-aria="cal.next" title="Следующий месяц" data-i18n-title="cal.next">›</button>
         </div>
       </div>
       <div class="cal-weekdays" aria-hidden="true">
-        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        <span data-i18n="cal.wd0">Пн</span><span data-i18n="cal.wd1">Вт</span><span data-i18n="cal.wd2">Ср</span><span data-i18n="cal.wd3">Чт</span><span data-i18n="cal.wd4">Пт</span><span data-i18n="cal.wd5">Сб</span><span data-i18n="cal.wd6">Вс</span>
       </div>
       <div id="cal-days" class="cal-days tabular"></div>
     </div>
 
     <!-- POWER POPOVER -->
-    <div id="power-panel" class="ctx-menu power-panel hidden" role="menu" aria-label="Питание">
-      <div class="ctx-title">Питание</div>
-      <button class="ctx-item" type="button" role="menuitem" data-power="lock">Заблокировать</button>
-      <button class="ctx-item" type="button" role="menuitem" data-power="sleep">Сон</button>
-      <button class="ctx-item" type="button" role="menuitem" data-power="restart">Перезагрузка</button>
-      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-power="shutdown">Выключение</button>
+    <div id="power-panel" class="ctx-menu power-panel hidden" role="menu" aria-label="Питание" data-i18n-aria="power.title">
+      <div class="ctx-title" data-i18n="power.title">Питание</div>
+      <button class="ctx-item" type="button" role="menuitem" data-power="lock" data-i18n="power.lock">Заблокировать</button>
+      <button class="ctx-item" type="button" role="menuitem" data-power="sleep" data-i18n="power.sleep">Сон</button>
+      <button class="ctx-item" type="button" role="menuitem" data-power="restart" data-i18n="power.restart">Перезагрузка</button>
+      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-power="shutdown" data-i18n="power.shutdown">Выключение</button>
       <div class="ctx-sep" role="separator"></div>
-      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-power="quit">Выход из dockdock</button>
+      <button class="ctx-item ctx-danger" type="button" role="menuitem" data-power="quit" data-i18n="power.quit">Выход из dockdock</button>
     </div>
 
     <!-- WINDOW PICKER (for apps with 2+ open windows) -->
-    <div id="win-picker-panel" class="m3-surface tray-panel hidden" role="dialog" aria-label="Окна приложения">
+    <div id="win-picker-panel" class="m3-surface tray-panel hidden" role="dialog" aria-label="Окна приложения" data-i18n-aria="picker.aria">
       <div class="tray-panel-header">
-        <span id="win-picker-title">Окна</span>
+        <span id="win-picker-title" data-i18n="picker.title">Окна</span>
         <span id="win-picker-count" class="tray-count tabular">0</span>
       </div>
       <div id="win-picker-list" class="tray-list"></div>
@@ -338,10 +346,10 @@
     <!-- BOTTOM BAR ROW -->
     <div id="bottom-row">
       <!-- PIXEL LAUNCHER DOCK CAPSULE (pure matte CSS pill) -->
-      <div id="dock-shell" role="toolbar" aria-label="Панель задач dockdock">
+      <div id="dock-shell" role="toolbar" aria-label="Панель задач dockdock" data-i18n-aria="dock.toolbarAria">
         <div id="dock-content">
           <div id="dock-icons">
-            <button id="dock-start" class="dock-icon dock-start-btn" type="button" aria-label="Пуск" aria-expanded="false" aria-controls="start-panel" title="Пуск">
+            <button id="dock-start" class="dock-icon dock-start-btn" type="button" aria-label="Пуск" data-i18n-aria="dock.start" aria-expanded="false" aria-controls="start-panel" title="Пуск" data-i18n-title="dock.start">
               <svg class="start-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <rect x="3" y="3" width="8" height="8" rx="2.4" />
                 <rect x="13" y="3" width="8" height="8" rx="2.4" />
@@ -356,17 +364,17 @@
 
           <div id="dock-tray" class="dock-tray">
             <div class="tray-pill-group">
-              <button id="dock-tray-btn" class="tray-chip tray-group-btn" type="button" aria-label="Фоновые программы" aria-expanded="false" aria-controls="tray-panel" title="Фоновые программы">
+              <button id="dock-tray-btn" class="tray-chip tray-group-btn" type="button" aria-label="Фоновые программы" data-i18n-aria="dock.tray" aria-expanded="false" aria-controls="tray-panel" title="Фоновые программы" data-i18n-title="dock.tray">
                 <span id="tray-chev" class="tray-chev" aria-hidden="true">^</span>
               </button>
               <span class="tray-group-sep" aria-hidden="true"></span>
-              <button id="dock-lang-btn" class="tray-chip tray-group-btn tray-lang" type="button" aria-label="Переключить язык ввода" title="Переключить язык ввода">РУ</button>
+              <button id="dock-lang-btn" class="tray-chip tray-group-btn tray-lang" type="button" aria-label="Переключить язык ввода" data-i18n-aria="dock.lang" title="Переключить язык ввода" data-i18n-title="dock.lang">РУ</button>
             </div>
-            <button id="dock-ctrl-btn" class="tray-chip tray-ctrl" type="button" aria-label="Сеть и громкость" aria-expanded="false" aria-controls="control-panel" title="Сеть и громкость">
+            <button id="dock-ctrl-btn" class="tray-chip tray-ctrl" type="button" aria-label="Сеть и громкость" data-i18n-aria="dock.ctrl" aria-expanded="false" aria-controls="control-panel" title="Сеть и громкость" data-i18n-title="dock.ctrl">
               <span id="tray-net-ico" class="tray-ico" aria-hidden="true"></span>
               <span id="tray-vol-ico" class="tray-ico" aria-hidden="true"></span>
             </button>
-            <button id="dock-clock-btn" class="tray-chip tray-clock" type="button" aria-label="Календарь и время" aria-expanded="false" aria-controls="calendar-panel" title="Календарь и время">
+            <button id="dock-clock-btn" class="tray-chip tray-clock" type="button" aria-label="Календарь и время" data-i18n-aria="dock.clock" aria-expanded="false" aria-controls="calendar-panel" title="Календарь и время" data-i18n-title="dock.clock">
               <span id="tray-time" class="tray-time tabular">00:00</span>
               <span id="tray-date" class="tray-date">—</span>
             </button>
@@ -377,7 +385,7 @@
       <!-- Unified stack widget: AI Usage + Система carousel (zero overlap!) -->
       <div id="widget-slot" data-active-widget="usage">
         <!-- Sheet 1: AI Usage (anchored right: 0; bottom: 0) -->
-        <div id="usage-sheet" class="usage-sheet widget-sheet" role="dialog" aria-label="Подробные квоты AI Usage">
+        <div id="usage-sheet" class="usage-sheet widget-sheet" role="dialog" aria-label="Подробные квоты AI Usage" data-i18n-aria="usage.aria">
           <div class="usage-details">
             <div class="stagger-item stagger-1 usage-head">
               <div class="usage-head-left">
@@ -385,8 +393,8 @@
                 <span class="usage-live" translate="no">live</span>
               </div>
               <div class="usage-head-btns">
-                <button id="usage-refresh" class="mini-icon-btn" type="button" aria-label="Обновить квоты AI Usage" title="Обновить">↻</button>
-                <button id="usage-collapse" class="mini-icon-btn" type="button" aria-label="Свернуть AI Usage" title="Свернуть">⌄</button>
+                <button id="usage-refresh" class="mini-icon-btn" type="button" aria-label="Обновить квоты AI Usage" data-i18n-aria="usage.refreshAria" title="Обновить" data-i18n-title="usage.refresh">↻</button>
+                <button id="usage-collapse" class="mini-icon-btn" type="button" aria-label="Свернуть AI Usage" data-i18n-aria="usage.collapseAria" title="Свернуть" data-i18n-title="usage.collapse">⌄</button>
               </div>
             </div>
 
@@ -400,7 +408,7 @@
                 <span id="cdx-plan" class="badge series-cdx" translate="no">PLUS</span>
               </div>
               <div class="usage-row-meta">
-                <span id="cdx-5h-lbl">5ч</span>
+                <span id="cdx-5h-lbl" data-i18n="usage.win5h">5ч</span>
                 <span id="cdx-5h-pct" class="pct series-cdx tabular">—%</span>
               </div>
               <div class="m3-track bar-track series-cdx">
@@ -410,7 +418,7 @@
               </div>
 
               <div class="usage-row-meta">
-                <span id="cdx-wk-lbl">Неделя</span>
+                <span id="cdx-wk-lbl" data-i18n="usage.winWeek">Неделя</span>
                 <span id="cdx-wk-pct" class="pct series-cdx tabular">—%</span>
               </div>
               <div class="m3-track bar-track series-cdx">
@@ -431,7 +439,7 @@
                 <span class="badge series-agy" translate="no">GEMINI</span>
               </div>
               <div class="usage-row-meta">
-                <span id="agy-g5-lbl">Gemini 5ч</span>
+                <span id="agy-g5-lbl" data-i18n="usage.gemini5h">Gemini 5ч</span>
                 <span id="agy-g5-pct" class="pct series-agy tabular">—%</span>
               </div>
               <div class="m3-track bar-track series-agy">
@@ -441,7 +449,7 @@
               </div>
 
               <div class="usage-row-meta">
-                <span id="agy-gw-lbl">Gemini нед</span>
+                <span id="agy-gw-lbl" data-i18n="usage.geminiWeek">Gemini нед</span>
                 <span id="agy-gw-pct" class="pct series-agy tabular">—%</span>
               </div>
               <div class="m3-track bar-track series-agy">
@@ -453,7 +461,7 @@
               <div class="usage-card-sep" aria-hidden="true"></div>
 
               <div class="usage-row-meta soft">
-                <span id="agy-35-lbl">Claude / GPT · 5ч</span>
+                <span id="agy-35-lbl" data-i18n="usage.tp5h">Claude / GPT · 5ч</span>
                 <span id="agy-35-pct" class="pct series-3p tabular">—%</span>
               </div>
               <div class="m3-track bar-track series-3p">
@@ -463,7 +471,7 @@
               </div>
 
               <div class="usage-row-meta soft">
-                <span id="agy-3w-lbl">Claude / GPT · неделя</span>
+                <span id="agy-3w-lbl" data-i18n="usage.tpWeek">Claude / GPT · неделя</span>
                 <span id="agy-3w-pct" class="pct series-3p tabular">—%</span>
               </div>
               <div class="m3-track bar-track series-3p">
@@ -474,31 +482,31 @@
               <div id="agy-err" class="usage-err hidden" role="alert"></div>
             </div>
 
-            <div id="usage-updated" class="stagger-item stagger-4 usage-updated tabular">Обновление…</div>
+            <div id="usage-updated" class="stagger-item stagger-4 usage-updated tabular" data-i18n="usage.updating">Обновление…</div>
           </div>
         </div>
 
         <!-- Sheet 2: Система (anchored right: 0; bottom: 0) -->
-        <div id="sys-sheet" class="sys-sheet widget-sheet" role="dialog" aria-label="Системный монитор">
+        <div id="sys-sheet" class="sys-sheet widget-sheet" role="dialog" aria-label="Системный монитор" data-i18n-aria="sys.aria">
           <div class="sys-details">
             <div class="stagger-item stagger-1 usage-head">
               <div class="usage-head-left">
-                <span class="usage-title">Система</span>
+                <span class="usage-title" data-i18n="sys.title">Система</span>
                 <span class="usage-live" translate="no">live</span>
               </div>
               <div class="usage-head-btns">
-                <button id="sys-refresh" class="mini-icon-btn" type="button" aria-label="Обновить данные системы" title="Обновить">↻</button>
-                <button id="sys-open-taskmgr" class="mini-icon-btn" type="button" aria-label="Открыть Диспетчер задач Windows" title="Диспетчер задач">↗</button>
-                <button id="sys-collapse" class="mini-icon-btn" type="button" aria-label="Свернуть панель Система" title="Свернуть">⌄</button>
+                <button id="sys-refresh" class="mini-icon-btn" type="button" aria-label="Обновить данные системы" data-i18n-aria="sys.refreshAria" title="Обновить" data-i18n-title="sys.refresh">↻</button>
+                <button id="sys-open-taskmgr" class="mini-icon-btn" type="button" aria-label="Открыть Диспетчер задач Windows" data-i18n-aria="sys.taskmgrAria" title="Диспетчер задач" data-i18n-title="sys.taskmgr">↗</button>
+                <button id="sys-collapse" class="mini-icon-btn" type="button" aria-label="Свернуть панель Система" data-i18n-aria="sys.collapseAria" title="Свернуть" data-i18n-title="sys.collapse">⌄</button>
               </div>
             </div>
 
             <!-- Card 1: CPU (clickable sort toggle) -->
-            <div id="sys-card-cpu" class="stagger-item stagger-2 usage-card sys-sort-card" role="button" tabindex="0" aria-pressed="false" data-sort="cpu" title="Показать топ по ЦП">
+            <div id="sys-card-cpu" class="stagger-item stagger-2 usage-card sys-sort-card" role="button" tabindex="0" aria-pressed="false" data-sort="cpu" title="Показать топ по ЦП" data-i18n-title="sys.sortCpuTitle">
               <div class="usage-card-head">
                 <span class="usage-provider">
                   <span class="dot series-cdx" aria-hidden="true"></span>
-                  <span>Процессор</span>
+                  <span data-i18n="sys.cpu">Процессор</span>
                 </span>
                 <span class="sys-card-meta">
                   <span id="sys-cpu-cores" class="sys-sub-meta tabular">— пот.</span>
@@ -517,11 +525,11 @@
             </div>
 
             <!-- Card 2: RAM (clickable sort toggle) -->
-            <div id="sys-card-ram" class="stagger-item stagger-3 usage-card sys-sort-card is-selected" role="button" tabindex="0" aria-pressed="true" data-sort="ram" title="Показать топ по памяти">
+            <div id="sys-card-ram" class="stagger-item stagger-3 usage-card sys-sort-card is-selected" role="button" tabindex="0" aria-pressed="true" data-sort="ram" title="Показать топ по памяти" data-i18n-title="sys.sortRamTitle">
               <div class="usage-card-head">
                 <span class="usage-provider">
                   <span class="dot series-agy" aria-hidden="true"></span>
-                  <span>Память</span>
+                  <span data-i18n="sys.ram">Память</span>
                 </span>
                 <span class="sys-card-meta">
                   <span id="sys-ram-gb" class="sys-sub-meta tabular">— / — ГБ</span>
@@ -556,7 +564,7 @@
                 </div>
                 <div class="sys-mini-panel sys-net-panel">
                   <div class="sys-mini-head">
-                    <span class="sys-mini-title">Сеть</span>
+                    <span class="sys-mini-title" data-i18n="sys.network">Сеть</span>
                     <span id="sys-net-type" class="sys-mini-sub" translate="no">Wi-Fi</span>
                   </div>
                   <div class="sys-net-rows tabular">
@@ -576,18 +584,18 @@
             <!-- Card 4: Top Processes -->
             <div class="stagger-item stagger-5 usage-card">
               <div class="usage-card-head">
-                <span id="sys-top-title" class="usage-provider">Топ по памяти</span>
+                <span id="sys-top-title" class="usage-provider" data-i18n="sys.topRam">Топ по памяти</span>
                 <span id="sys-proc-count" class="tray-count sys-proc-count tabular">0</span>
               </div>
               <div id="sys-top-procs" class="sys-proc-list"></div>
             </div>
 
-            <div id="sys-uptime" class="stagger-item stagger-6 usage-updated tabular">Работает —</div>
+            <div id="sys-uptime" class="stagger-item stagger-6 usage-updated tabular" data-i18n="sys.uptimePlaceholder">Работает —</div>
           </div>
         </div>
 
         <!-- Unified collapsed capsule with carousel pages & vertical dots -->
-        <div id="widget-bar-toggle" class="usage-bar-wrap widget-bar-wrap" data-active-widget="usage" role="button" tabindex="0" aria-expanded="false" aria-controls="usage-sheet" aria-label="Открыть виджет AI Usage и Система">
+        <div id="widget-bar-toggle" class="usage-bar-wrap widget-bar-wrap" data-active-widget="usage" role="button" tabindex="0" aria-expanded="false" aria-controls="usage-sheet" aria-label="Открыть виджет AI Usage и Система" data-i18n-aria="widget.toggleAria">
           <div id="widget-pages" class="widget-pages">
             <div id="widget-page-usage" class="widget-page">
               <div class="m3-bar-row usage-mini">
@@ -658,9 +666,9 @@
             </div>
           </div>
 
-          <div class="widget-dots" role="tablist" aria-label="Переключение виджетов">
-            <button id="widget-dot-usage" class="widget-dot active" type="button" data-widget="usage" aria-label="Квоты AI Usage" aria-pressed="true" title="AI Usage"></button>
-            <button id="widget-dot-sys" class="widget-dot" type="button" data-widget="sys" aria-label="Системный монитор" aria-pressed="false" title="Система"></button>
+          <div class="widget-dots" role="tablist" aria-label="Переключение виджетов" data-i18n-aria="widget.dotsAria">
+            <button id="widget-dot-usage" class="widget-dot active" type="button" data-widget="usage" aria-label="Квоты AI Usage" data-i18n-aria="widget.dotUsageAria" aria-pressed="true" title="AI Usage"></button>
+            <button id="widget-dot-sys" class="widget-dot" type="button" data-widget="sys" aria-label="Системный монитор" data-i18n-aria="widget.dotSysAria" aria-pressed="false" title="Система" data-i18n-title="sys.title"></button>
           </div>
         </div>
       </div>
